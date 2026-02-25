@@ -1,0 +1,208 @@
+{% extends "base.html" %}
+
+{% block title %}Patient History{% endblock %}
+{% block header %}Patient History{% endblock %}
+
+{% block content %}
+
+<!-- ===== Patient Info Card ===== -->
+<div class="card stat-card p-4 mb-4">
+  <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+    <div>
+      <h4 class="mb-1 fw-bold">{{ patient.name }}</h4>
+      <div class="text-muted small">
+        <strong>ID:</strong> {{ patient.patient_id }} |
+        <strong>Gender:</strong> {{ patient.get_gender_display }} |
+        <strong>Age:</strong> {{ patient.age }}
+      </div>
+      <div class="text-muted small mt-1">
+        <strong>Problem:</strong> {{ patient.problem }}
+      </div>
+    </div>
+
+    <span class="badge bg-primary px-3 py-2">
+      Total Visits: {{ records|length }}
+    </span>
+  </div>
+</div>
+
+
+<div class="row g-4">
+
+  <!-- ===== Left Column ===== -->
+  <div class="col-lg-5">
+
+    <!-- Add Visit -->
+    <div class="card stat-card p-4 mb-4">
+      <h6 class="fw-bold mb-3">
+        <i class="bi bi-journal-plus me-2"></i> Add Visit Record
+      </h6>
+
+      <form method="post">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="add_record" />
+
+        <div class="mb-3">
+          <label class="form-label">Disease Level</label>
+          {{ record_form.disease_level }}
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Symptoms</label>
+          {{ record_form.symptoms }}
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Notes</label>
+          {{ record_form.notes }}
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Feedback</label>
+          {{ record_form.feedback }}
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">
+          <i class="bi bi-plus-circle me-1"></i> Add Record
+        </button>
+      </form>
+    </div>
+
+    <!-- Upload Document -->
+    <div class="card stat-card p-4">
+      <h6 class="fw-bold mb-3">
+        <i class="bi bi-upload me-2"></i> Upload Document
+      </h6>
+
+      <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <input type="hidden" name="action" value="add_document" />
+
+        <div class="mb-3">
+          <label class="form-label">Title</label>
+          {{ document_form.title }}
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Document</label>
+          {{ document_form.document }}
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Category</label>
+          {{ document_form.category }}
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Notes</label>
+          {{ document_form.notes }}
+        </div>
+
+        <button type="submit" class="btn btn-success w-100">
+          <i class="bi bi-cloud-upload me-1"></i> Upload
+        </button>
+      </form>
+    </div>
+
+  </div>
+
+
+  <!-- ===== Right Column ===== -->
+  <div class="col-lg-7">
+
+    <!-- Visit History -->
+    <div class="card stat-card p-4 mb-4">
+      <h6 class="fw-bold mb-4">
+        <i class="bi bi-clock-history me-2"></i> Visit History
+      </h6>
+
+      {% for record in records %}
+      <div class="border-start border-3 ps-3 mb-4">
+
+        <div class="d-flex justify-content-between align-items-center">
+          <div class="fw-semibold">
+            Visit {{ record.visit_no }}
+          </div>
+          <small class="text-muted">
+            {{ record.visit_date|date:"M d, Y H:i" }}
+          </small>
+        </div>
+
+        <div class="mt-2">
+          <span class="badge 
+            {% if record.disease_level == 'mild' %}
+              bg-success
+            {% elif record.disease_level == 'moderate' %}
+              bg-warning text-dark
+            {% elif record.disease_level == 'severe' %}
+              bg-danger
+            {% elif record.disease_level == 'critical' %}
+              bg-dark
+            {% else %}
+              bg-secondary
+            {% endif %}
+          ">
+            {{ record.get_disease_level_display }}
+          </span>
+        </div>
+
+        <div class="small mt-2">
+          <strong>Symptoms:</strong> {{ record.symptoms|default:"-" }}
+        </div>
+
+        <div class="small">
+          <strong>Notes:</strong> {{ record.notes|default:"-" }}
+        </div>
+
+        <div class="small">
+          <strong>Feedback:</strong> {{ record.feedback|default:"-" }}
+        </div>
+
+      </div>
+      {% empty %}
+      <div class="text-muted">No visit records yet.</div>
+      {% endfor %}
+    </div>
+
+
+    <!-- Documents -->
+    <div class="card stat-card p-4">
+      <h6 class="fw-bold mb-4">
+        <i class="bi bi-folder2-open me-2"></i> Documents
+      </h6>
+
+      {% for item in documents %}
+      <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-3">
+
+        <div>
+          <div class="fw-semibold">{{ item.title }}</div>
+
+          <span class="badge bg-light text-dark border mt-1">
+            {{ item.get_category_display }}
+          </span>
+
+          <div class="small text-muted mt-1">
+            Uploaded: {{ item.uploaded_at|date:"M d, Y H:i" }}
+          </div>
+
+          <div class="small text-muted">
+            {{ item.notes|default:"No notes" }}
+          </div>
+        </div>
+
+        <a href="{{ item.document.url }}" target="_blank"
+           class="btn btn-sm btn-outline-primary">
+          <i class="bi bi-eye"></i> View
+        </a>
+
+      </div>
+      {% empty %}
+      <div class="text-muted">No documents uploaded.</div>
+      {% endfor %}
+    </div>
+
+  </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,167 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Admin | Doctors Medibridge{% endblock %}</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- 🔷 ADMIN NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow medical-navbar">
+    <div class="container-fluid">
+
+        <!-- Brand -->
+        <a class="navbar-brand fw-bold" href="/">
+            🏥 Doctors Medibridge
+        </a>
+
+        <!-- Mobile Toggle -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#adminNavbar">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Navbar Links -->
+        <div class="collapse navbar-collapse" id="adminNavbar">
+            <ul class="navbar-nav ms-auto align-items-center">
+
+                <!-- Common links -->
+                <li class="nav-item">
+                    <a class="nav-link" href="#">
+                        About
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#">
+                        Services
+                    </a>
+                </li>
+
+                <!-- ✅ IF USER IS AUTHENTICATED AND ADMIN -->
+                {% comment %} {% if user.is_authenticated and user.is_superuser %}
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'showdoctors' %}">
+                            Doctors at Admin
+                        </a>
+                    </li>
+
+                    <li class="nav-item dropdown ms-3">
+                        <a class="nav-link dropdown-toggle fw-semibold" href="#"
+                           role="button" data-bs-toggle="dropdown">
+                            👤 Admin
+                        </a>
+
+                        <ul class="dropdown-menu dropdown-menu-end shadow">
+                            <li>
+                                <a class="dropdown-item text-danger fw-semibold"
+                                   href="{% url 'logout' %}">
+                                    🚪 Logout
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                {% endif %} {% endcomment %}
+                <ul class="navbar-nav ms-auto align-items-center">
+
+    {% if user.is_authenticated %}
+
+        {% if user.is_superuser %}
+            <!-- 🔵 ADMIN LINKS -->
+            <li class="nav-item">
+                <a class="nav-link" href="{% url 'view_doctors' %}">
+                    Doctors at Admin
+                </a>
+            </li>
+
+                        <li class="nav-item">
+                <a class="nav-link" href="">
+                    StaffHead
+                </a>
+            </li>
+
+                                    <li class="nav-item">
+                <a class="nav-link" href="">
+                    PharmacyHead
+                </a>
+            </li>
+
+                                    <li class="nav-item">
+                <a class="nav-link" href="">
+                    WardManager
+                </a>
+            </li>
+
+            <li class="nav-item dropdown ms-3">
+                <a class="nav-link dropdown-toggle fw-semibold" href="#"
+                   role="button" data-bs-toggle="dropdown">
+                    👤 Admin
+                </a>
+
+                <ul class="dropdown-menu dropdown-menu-end shadow">
+                    <li>
+                        <a class="dropdown-item text-danger fw-semibold"
+                           href="{% url 'logout' %}">
+                            🚪 Logout
+                        </a>
+                    </li>
+                </ul>
+            </li>
+
+        {% else %}
+            <!-- 🟢 DOCTOR LINKS -->
+            <li class="nav-item">
+                <span class="nav-link fw-semibold">
+                    👨‍⚕️ {{ user.username }}
+                </span>
+            </li>
+
+            <li class="nav-item ms-2">
+                <a class="nav-link text-danger fw-semibold"
+                   href="{% url 'logout' %}">
+                    🚪 Logout
+                </a>
+            </li>
+        {% endif %}
+
+    {% else %}
+        <!-- 🔴 NOT LOGGED IN -->
+        <li class="nav-item">
+            <a class="nav-link fw-semibold"
+               href="{% url 'login' %}">
+                🔐 Login
+            </a>
+        </li>
+    {% endif %}
+
+</ul>
+
+
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- 🔷 MAIN CONTENT -->
+<div class="container mt-4">
+    {% block content %}
+    {% endblock %}
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

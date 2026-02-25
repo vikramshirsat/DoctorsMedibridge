@@ -1,0 +1,122 @@
+
+{% extends "master.html" %}
+    {% block content %}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-7">
+
+            <div class="card">
+                <div class="card-header">
+                    <h3>👨‍⚕️ Add OPD Doctor</h3>
+                    <p class="mb-0">Doctors Medicare – Admin Panel</p>
+                </div>
+
+                <div class="card-body p-4">
+
+                    <!-- IMPORTANT: enctype added -->
+                    <form method="POST" enctype="multipart/form-data" >
+                        {% comment %} <form method="POST" enctype="multipart/form-data"> {% endcomment %}
+
+                        {% csrf_token %}
+
+                        <!-- Personal Info -->
+                        <div class="mb-3 section-title">Personal Details</div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Doctor Name</label>
+                                <input type="text" name="doctor_name" class="form-control" placeholder="Dr. Rahul Sharma" required>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Mobile Number</label>
+                                <input type="text" name="mobile" class="form-control" placeholder="9876543210" required>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Email Address</label>
+                                <input type="email" name="email" class="form-control" placeholder="doctor@email.com">
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Aadhar Card Number</label>
+                                <input type="text" name="aadhar" class="form-control" placeholder="XXXX-XXXX-XXXX" maxlength="12">
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Doctor Address</label>
+                            <textarea name="address" class="form-control" rows="3" placeholder="Full residential address"></textarea>
+                        </div>
+
+                        <!-- Professional Info -->
+                        <div class="mt-4 mb-3 section-title">Professional Details</div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Specialization</label>
+                                <input type="text" name="specialization" class="form-control" placeholder="Cardiologist / Dentist" required>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Qualification</label>
+                                <input type="text" name="qualification" class="form-control" placeholder="MBBS, MD">
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Consultation Fee (₹)</label>
+                                <input type="number" name="fee" class="form-control" placeholder="500">
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Status</label>
+                                <select name="status" class="form-select">
+                                    <option value="ACTIVE">Active</option>
+                                    <option value="INACTIVE">Inactive</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Photo Upload -->
+                        <div class="mt-4 mb-3 section-title">Doctor Photo</div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Upload Photo</label>
+                            <input type="file" name="photo" class="form-control" accept="image/*">
+                        </div>
+
+                        <!-- Login Credentials -->
+                        <div class="mt-4 mb-3 section-title">Login Credentials</div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Username</label>
+                                <input type="text" name="username" class="form-control" placeholder="auto or custom" required>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Password</label>
+                                <input type="password" name="password" class="form-control" placeholder="********" required>
+                            </div>
+                        </div>
+
+                        <div class="text-center mt-4">
+                            <button type="submit" class="btn btn-save w-100">
+                                Save OPD Doctor
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

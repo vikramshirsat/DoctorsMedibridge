@@ -1,0 +1,77 @@
+{% extends "master.html" %}
+{% block content %}
+
+<div class="container mt-4">
+    <h3 class="fw-bold mb-4">✏️ Update Doctor Details</h3>
+
+    <form method="POST" enctype="multipart/form-data" class="card p-4 shadow">
+        {% csrf_token %}
+
+        <div class="row">
+
+            <div class="col-md-6 mb-3">
+                <label>Doctor Name</label>
+                <input type="text" name="doctor_name" value="{{ doctor.doctor_name }}" class="form-control" required>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label>Mobile</label>
+                <input type="text" name="mobile" value="{{ doctor.mobile }}" class="form-control" required>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label>Email</label>
+                <input type="email" name="email" value="{{ doctor.email }}" class="form-control">
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label>Specialization</label>
+                <input type="text" name="specialization" value="{{ doctor.specialization }}" class="form-control">
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label>Qualification</label>
+                <input type="text" name="qualification" value="{{ doctor.qualification }}" class="form-control">
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label>Consultation Fee</label>
+                <input type="number" name="consultation_fee" value="{{ doctor.consultation_fee }}" class="form-control">
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label>Status</label>
+                <select name="status" class="form-control">
+                    <option value="ACTIVE" {% if doctor.status == "ACTIVE" %}selected{% endif %}>Active</option>
+                    <option value="INACTIVE" {% if doctor.status == "INACTIVE" %}selected{% endif %}>Inactive</option>
+                </select>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label>Address</label>
+                <textarea name="address" class="form-control">{{ doctor.address }}</textarea>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label>Current Photo</label><br>
+                {% if doctor.photo %}
+                    <img src="{{ doctor.photo.url }}" width="120" class="rounded shadow">
+                {% else %}
+                    No Photo
+                {% endif %}
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <label>Upload New Photo</label>
+                <input type="file" name="photo" class="form-control">
+            </div>
+
+        </div>
+
+        <button class="btn btn-success">Update Doctor</button>
+        <a href="{% url 'view_doctors' %}" class="btn btn-secondary">Cancel</a>
+
+    </form>
+</div>
+
+{% endblock %}

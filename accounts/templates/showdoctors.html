@@ -1,0 +1,55 @@
+{% extends "master.html" %}
+{% block content %}
+
+<div class="container mt-4">
+    <h3 class="fw-bold mb-4">👨‍⚕️ Doctors at Hospital</h3>
+
+    <table class="table table-bordered table-hover align-middle shadow">
+        <thead class="table-dark text-center">
+            <tr>
+                <th>Photo</th>
+                <th>Name</th>
+                <th>Mobile</th>
+                <th>Specialization</th>
+                <th>Status</th>
+                <th width="180">Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for doctor in doctors %}
+            <tr class="text-center">
+                <td>
+                    {% if doctor.photo %}
+                        <img src="{{ doctor.photo.url }}" width="50" height="50" class="rounded-circle">
+                    {% else %}
+                        N/A
+                    {% endif %}
+                </td>
+                <td>{{ doctor.doctor_name }}</td>
+                <td>{{ doctor.mobile }}</td>
+                <td>{{ doctor.specialization }}</td>
+                <td>
+                    <span class="badge bg-success">{{ doctor.status }}</span>
+                </td>
+                <td>
+                    <a href="{% url 'update_doctor' doctor.id %}" class="btn btn-warning btn-sm">
+                        ✏️ Update
+                    </a>
+                    <a href="{% url 'delete_doctor' doctor.id %}"
+                       class="btn btn-danger btn-sm"
+                       onclick="return confirm('Are you sure?')">
+                        🗑 Remove
+                    </a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6" class="text-center text-muted">No doctors found</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}
