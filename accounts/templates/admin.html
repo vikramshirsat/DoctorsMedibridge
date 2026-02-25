@@ -1,0 +1,168 @@
+{% extends "master.html" %}
+{% block content %}
+
+<style>
+    body {
+        background-color: #f4f8ff;
+    }
+
+    .navbar {
+        background: linear-gradient(90deg, #0d6efd, #0b5ed7);
+    }
+
+    .navbar-brand {
+        color: white !important;
+        font-size: 20px;
+    }
+
+    .logout-btn {
+        background-color: white;
+        color: #0d6efd;
+        font-weight: 500;
+    }
+
+    .dashboard-title {
+        font-weight: 700;
+        color: #0d6efd;
+    }
+
+    .card-box {
+        border-radius: 15px;
+        border: none;
+        transition: 0.3s ease-in-out;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+    }
+
+    .card-box:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 25px rgba(0,0,0,0.1);
+    }
+
+    .card-icon {
+        font-size: 40px;
+        color: #0d6efd;
+    }
+
+    .btn-custom {
+        background-color: #0d6efd;
+        border: none;
+    }
+
+    .btn-custom:hover {
+        background-color: #0b5ed7;
+    }
+</style>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg">
+    <div class="container-fluid">
+        <a class="navbar-brand fw-bold" href="#">🏥 Doctors Medicare - Admin</a>
+        <div class="d-flex">
+            <a href="{% url 'login' %}" class="btn logout-btn">Logout</a>
+        </div>
+    </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<div class="container mt-5">
+
+    <h3 class="dashboard-title mb-4 text-center">Admin Dashboard</h3>
+
+    <!-- MAIN CARDS -->
+    <div class="row g-4">
+
+        <!-- OPD Doctor -->
+        <div class="col-lg-3 col-md-6">
+            <div class="card card-box p-4 text-center">
+                <div class="card-icon">👨‍⚕️</div>
+                <h5 class="mt-3">Add OPD Doctor</h5>
+                <a href="{% url 'addopd' %}" class="btn btn-custom mt-2">Add</a>
+            </div>
+        </div>
+
+        <!-- Staff Head -->
+<div class="col-lg-3 col-md-6">
+    <div class="card card-box p-4 text-center">
+        <div class="card-icon">🧑‍💼</div>
+        <h5 class="mt-3">Staff Head</h5>
+{% if staff_head_exists %}
+    <a href="{% url 'view_staff_head' %}" class="btn btn-success mt-2">
+        View Staff Head
+    </a>
+{% else %}
+    <a href="{% url 'add_staff_head' %}" class="btn btn-primary mt-2">
+        Add Staff Head
+    </a>
+{% endif %}
+    </div>
+</div>
+
+
+        <!-- Pharmacy Head -->
+        <div class="col-lg-3 col-md-6">
+            <div class="card card-box p-4 text-center">
+                <div class="card-icon">💊</div>
+                <h5 class="mt-3">Pharmacy Head</h5>
+
+                {% if pharmacy_head_exists %}
+                    <a href="{% url 'view_pharmacy_head' %}" class="btn btn-success mt-2">
+                        View Pharmacy Head
+                    </a>
+                {% else %}
+                    <a href="{% url 'add_pharmacy_head' %}" class="btn btn-custom mt-2">
+                        Add Pharmacy Head
+                    </a>
+                {% endif %}
+
+            </div>
+        </div>
+
+        <!-- Ward Manager -->
+        <div class="col-lg-3 col-md-6">
+            <div class="card card-box p-4 text-center">
+                <div class="card-icon">🛏️</div>
+                <h5 class="mt-3">Ward Manager</h5>
+
+                {% if ward_manager_exists %}
+                    <a href="{% url 'view_ward_manager' %}" class="btn btn-success mt-2">
+                        View Ward Manager
+                    </a>
+                {% else %}
+                    <a href="{% url 'add_ward_manager' %}" class="btn btn-custom mt-2">
+                        Add Ward Manager
+                    </a>
+                {% endif %}
+
+            </div>
+        </div>
+        
+         {% comment %} Analysis Dashboard  {% endcomment %}
+        {% comment %} <div class="col-lg-3 col-md-6">
+            <div class="card card-box p-4 text-center">
+                <div class="card-icon">📊</div>
+                <h5 class="mt-3">Analysis Dashboard</h5>
+                <a href="# " class="btn btn-custom mt-2">View</a>
+            </div>
+        </div>  {% endcomment %}
+
+    </div>
+
+    <!-- OWNER CONTROLS -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="card card-box p-4">
+                <h5 class="dashboard-title mb-3">Hospital Owner Controls</h5>
+                <ul>
+                    <li>Manage hospital users & roles</li>
+                    {% comment %} <li>View revenue & billing reports</li> {% endcomment %}
+                    <li>Control OPD & department access</li>
+                    {% comment %} <li>System activity logs</li> {% endcomment %}
+                    <li>Backup & data management</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

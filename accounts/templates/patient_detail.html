@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Patient Profile | {{ patient.name }}</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f4f7f6;
+            font-family: 'Inter', sans-serif;
+            color: #334155;
+        }
+
+        /* Profile Header Style */
+        .profile-header {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            padding: 30px;
+            margin-bottom: 30px;
+            border-left: 8px solid #0d6efd;
+        }
+
+        .avatar-box {
+            width: 100px;
+            height: 100px;
+            background: #e9ecef;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: #adb5bd;
+        }
+
+        /* Information Cards */
+        .info-card {
+            background: white;
+            border: none;
+            border-radius: 15px;
+            padding: 20px;
+            height: 100%;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+        }
+
+        .label-text {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .data-text {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        /* Vitals Bar (Visual Interactivity) */
+        .vitals-pill {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 10px 15px;
+            border: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .action-btn {
+            border-radius: 10px;
+            padding: 10px 20px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .status-badge {
+            font-size: 0.8rem;
+            padding: 5px 12px;
+            border-radius: 20px;
+        }
+    </style>
+</head>
+
+<body class="py-5">
+
+<div class="container">
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'ward_dashboard' %}" class="text-decoration-none">Dashboard</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'patient_list' %}" class="text-decoration-none">Patients</a></li>
+            <li class="breadcrumb-item active">Case File #{{ patient.id }}</li>
+        </ol>
+    </nav>
+
+    <div class="profile-header">
+        <div class="row align-items-center">
+            <div class="col-auto">
+                <div class="avatar-box">
+                    <i class="fas fa-user"></i>
+                </div>
+            </div>
+            <div class="col">
+                <div class="d-flex align-items-center gap-3 mb-1">
+                    <h1 class="h2 fw-bold mb-0">{{ patient.name }}</h1>
+                    <span class="badge bg-success-subtle text-success status-badge">Currently Admitted</span>
+                </div>
+                <p class="text-muted mb-0">
+                    <i class="fas fa-fingerprint me-1"></i> Patient ID: PAT-00{{ patient.id }} | 
+                    <i class="fas fa-calendar-alt ms-2 me-1"></i> Admitted: {{ patient.admitted_at|date:"d M Y" }}
+                </p>
+            </div>
+            <div class="col-auto text-end">
+                <div class="d-flex gap-2">
+                    <button class="btn btn-outline-primary action-btn"><i class="fas fa-edit me-2"></i>Edit</button>
+                    <a href="{% url 'confirm_discharge' patient.id %}" class="btn btn-danger action-btn">
+                        <i class="fas fa-sign-out-alt me-2"></i>Discharge
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="info-card">
+                <h6 class="fw-bold mb-4">Core Information</h6>
+                <div class="mb-3">
+                    <span class="label-text">Age</span>
+                    <span class="data-text">{{ patient.age }} Years</span>
+                </div>
+                <div class="mb-3">
+                    <span class="label-text">Current Location</span>
+                    <span class="data-text">
+                        <i class="fas fa-hospital-alt text-primary me-2"></i>{{ patient.ward.name }}
+                    </span>
+                </div>
+                <div class="mb-0">
+                    <span class="label-text">Bed Assignment</span>
+                    <span class="data-text">
+                        {% if patient.bed %}
+                            <span class="text-primary fw-bold">Bed #{{ patient.bed.bed_number }}</span>
+                        {% else %}
+                            <span class="text-danger">Not Assigned</span>
+                        {% endif %}
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            <div class="info-card">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h6 class="fw-bold mb-0">Clinical Snapshot</h6>
+                    <small class="text-muted">Last update: Today, 09:30 AM</small>
+                </div>
+                
+                <div class="row g-3 mb-4">
+                    <div class="col-sm-4">
+                        <div class="vitals-pill">
+                            <i class="fas fa-clock text-warning"></i>
+                            <div>
+                                <small class="d-block text-muted" style="font-size: 0.65rem;">STAY DURATION</small>
+                                <strong class="small">4 Days</strong>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="vitals-pill">
+                            <i class="fas fa-notes-medical text-info"></i>
+                            <div>
+                                <small class="d-block text-muted" style="font-size: 0.65rem;">REPORTS</small>
+                                <strong class="small">3 Pending</strong>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-4">
+                        <div class="vitals-pill">
+                            <i class="fas fa-user-md text-success"></i>
+                            <div>
+                                <small class="d-block text-muted" style="font-size: 0.65rem;">ATTENDING</small>
+                                <strong class="small">Dr. Smith</strong>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <ul class="nav nav-tabs mb-3" id="patientTab" role="tablist">
+                    <li class="nav-item">
+                        <button class="nav-link active fw-bold" data-bs-toggle="tab" data-bs-target="#notes">Admission Notes</button>
+                    </li>
+                    <li class="nav-item">
+                        <button class="nav-link fw-bold" data-bs-toggle="tab" data-bs-target="#history">History</button>
+                    </li>
+                </ul>
+                <div class="tab-content small">
+                    <div class="tab-pane fade show active" id="notes">
+                        <p class="text-muted italic">"Patient admitted following complaints of chest pain and shortness of breath. Observations stable."</p>
+                    </div>
+                    <div class="tab-pane fade" id="history">
+                        <p class="text-muted">No previous admissions found in the digital record.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-5 text-center">
+        <a href="{% url 'patient_list' %}" class="btn btn-link text-decoration-none text-muted">
+            <i class="fas fa-chevron-left me-2"></i>Return to Patient Registry
+        </a>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

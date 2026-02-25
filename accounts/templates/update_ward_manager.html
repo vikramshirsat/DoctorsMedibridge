@@ -1,0 +1,44 @@
+{% extends 'master.html' %}
+{% block content %}
+
+<div class="container mt-4">
+    <h3 class="fw-bold mb-4 text-success">Update Ward Manager</h3>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div class="mb-3">
+            <label>Name</label>
+            <input type="text" name="name" value="{{ ward_manager.name }}" class="form-control">
+        </div>
+
+        <div class="mb-3">
+            <label>Mobile</label>
+            <input type="text" name="mobile" value="{{ ward_manager.mobile_number }}" class="form-control">
+        </div>
+
+        <div class="mb-3">
+            <label>Aadhar</label>
+            <input type="text" name="aadhar" value="{{ ward_manager.aadhar_number }}" class="form-control">
+        </div>
+
+        <div class="mb-3">
+            <label>Address</label>
+            <textarea name="address" class="form-control">{{ ward_manager.address }}</textarea>
+        </div>
+
+        <div class="mb-3">
+            <label>Joining Date</label>
+            <input type="date" name="joining_date" value="{{ ward_manager.joining_date }}" class="form-control">
+        </div>
+
+        <div class="mb-3">
+            <label>Photo</label>
+            <input type="file" name="photo" class="form-control">
+        </div>
+
+        <button type="submit" class="btn btn-success">Update</button>
+    </form>
+</div>
+
+{% endblock %}

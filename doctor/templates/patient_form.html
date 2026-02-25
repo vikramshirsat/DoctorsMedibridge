@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+{% block header %}{{ title }}{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+  <div class="col-lg-9">
+
+    <div class="card stat-card p-4">
+
+      <!-- Card Title -->
+      <div class="mb-4">
+        <h5 class="fw-semibold mb-1">
+          <i class="bi bi-person-lines-fill me-1"></i>
+          Patient Information
+        </h5>
+        <p class="text-muted small mb-0">
+          Fill in the details carefully before saving.
+        </p>
+      </div>
+
+      <form method="post" novalidate>
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+        <div class="alert alert-danger">
+          {{ form.non_field_errors }}
+        </div>
+        {% endif %}
+
+        <div class="row g-3">
+
+          <!-- Patient ID -->
+          <div class="col-md-4">
+            <label class="form-label fw-semibold">Patient ID</label>
+            {{ form.patient_id }}
+            {% if form.patient_id.errors %}
+            <div class="text-danger small mt-1">
+              {{ form.patient_id.errors|join:", " }}
+            </div>
+            {% endif %}
+          </div>
+
+          <!-- Name -->
+          <div class="col-md-8">
+            <label class="form-label fw-semibold">Full Name</label>
+            {{ form.name }}
+          </div>
+
+          <!-- Age -->
+          <div class="col-md-4">
+            <label class="form-label fw-semibold">Age</label>
+            {{ form.age }}
+          </div>
+
+          <!-- Gender -->
+          <div class="col-md-4">
+            <label class="form-label fw-semibold">Gender</label>
+            {{ form.gender }}
+          </div>
+
+          <!-- Contact -->
+          <div class="col-md-4">
+            <label class="form-label fw-semibold">Contact Number</label>
+            {{ form.contact }}
+          </div>
+
+          <!-- Problem -->
+          <div class="col-12">
+            <label class="form-label fw-semibold">Problem / Disease</label>
+            {{ form.problem }}
+          </div>
+
+          <!-- Status -->
+          <div class="col-md-4">
+            <label class="form-label fw-semibold">Status</label>
+            {{ form.status }}
+            {% if form.status.errors %}
+            <div class="text-danger small mt-1">
+              {{ form.status.errors|join:", " }}
+            </div>
+            {% endif %}
+          </div>
+
+        </div>
+
+        <!-- Buttons -->
+        <div class="mt-4 d-flex gap-2">
+          <button type="submit" class="btn btn-primary px-4 rounded-pill">
+            <i class="bi bi-check-circle me-1"></i>
+            Save Patient
+          </button>
+
+          <a href="{% url 'patients_list' %}"
+             class="btn btn-outline-secondary px-4 rounded-pill">
+            Cancel
+          </a>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+</div>
+
+{% endblock %}

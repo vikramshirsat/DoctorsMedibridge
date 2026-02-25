@@ -1,0 +1,194 @@
+{% extends "base.html" %}
+
+{% block title %}Doctor Dashboard{% endblock %}
+{% block header %}Doctor Dashboard{% endblock %}
+
+{% block content %}
+
+<!-- ================== STAT CARDS ================== -->
+<div class="row g-4 mb-4">
+
+  <div class="col-md-6 col-xl-3">
+    <div class="card stat-card p-4">
+      <div class="d-flex justify-content-between align-items-center">
+        <div>
+          <p class="text-muted mb-1">Total Patients</p>
+          <h3 class="fw-bold mb-0">{{ total_patients }}</h3>
+        </div>
+        <div class="fs-2 text-primary">
+          <i class="bi bi-people"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-6 col-xl-3">
+    <div class="card stat-card p-4">
+      <div class="d-flex justify-content-between align-items-center">
+        <div>
+          <p class="text-muted mb-1">Today's Patients</p>
+          <h3 class="fw-bold mb-0">{{ todays_patients }}</h3>
+        </div>
+        <div class="fs-2 text-success">
+          <i class="bi bi-calendar-check"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-6 col-xl-3">
+    <div class="card stat-card p-4">
+      <div class="d-flex justify-content-between align-items-center">
+        <div>
+          <p class="text-muted mb-1">New (7 Days)</p>
+          <h3 class="fw-bold mb-0">{{ new_patients }}</h3>
+        </div>
+        <div class="fs-2 text-warning">
+          <i class="bi bi-graph-up"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-6 col-xl-3">
+    <div class="card stat-card p-4">
+      <div class="d-flex justify-content-between align-items-center">
+        <div>
+          <p class="text-muted mb-1">Male / Female</p>
+          <h3 class="fw-bold mb-0">{{ male_count }} / {{ female_count }}</h3>
+        </div>
+        <div class="fs-2 text-danger">
+          <i class="bi bi-gender-ambiguous"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+
+<!-- ================== SECOND ROW ================== -->
+<div class="row g-4 mb-4">
+
+  <!-- Discharged -->
+  <div class="col-md-4">
+    <div class="card stat-card p-4 text-center">
+      <i class="bi bi-check-circle-fill text-success fs-1 mb-2"></i>
+      <p class="text-muted mb-1">Discharged Patients</p>
+      <h3 class="fw-bold">{{ discharged_count }}</h3>
+    </div>
+  </div>
+
+  <!-- Top Problems -->
+  <div class="col-md-8">
+    <div class="card stat-card p-4">
+      <h5 class="fw-bold mb-3">
+        <i class="bi bi-clipboard2-pulse me-2 text-primary"></i>
+        Top Reported Problems
+      </h5>
+
+      <ul class="list-group list-group-flush">
+        {% for item in top_problems %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          {{ item.problem }}
+          <span class="badge bg-primary rounded-pill">
+            {{ item.count }}
+          </span>
+        </li>
+        {% empty %}
+        <li class="list-group-item text-muted">
+          No data available
+        </li>
+        {% endfor %}
+      </ul>
+
+    </div>
+  </div>
+
+</div>
+
+
+<!-- ================== RECENT PATIENTS TABLE ================== -->
+<div class="card stat-card p-4">
+
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h5 class="fw-bold mb-0">
+      <i class="bi bi-person-lines-fill me-2 text-primary"></i>
+      Recent Patients
+    </h5>
+    <a href="{% url 'patients_list' %}" class="btn btn-sm btn-outline-primary">
+      <i class="bi bi-list-ul me-1"></i>View All
+    </a>
+  </div>
+
+  <div class="table-responsive">
+
+    <table class="table align-middle table-hover">
+
+      <thead class="table-light">
+        <tr>
+          <th>Name</th>
+          <th>ID</th>
+          <th>Gender</th>
+          <th>Status</th>
+          <th>Contact</th>
+          <th class="text-end">Admitted</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {% for patient in recent_patients %}
+        <tr>
+          <td class="fw-semibold">{{ patient.name }}</td>
+
+          <td>
+            <span class="badge bg-secondary">
+              {{ patient.patient_id }}
+            </span>
+          </td>
+
+          <td>{{ patient.get_gender_display }}</td>
+
+          <td>
+            {% if patient.status == "admitted" %}
+              <span class="badge bg-success">
+                <i class="bi bi-hospital"></i> Admitted
+              </span>
+            {% elif patient.status == "in_treatment" %}
+              <span class="badge bg-warning text-dark">
+                <i class="bi bi-activity"></i> In Treatment
+              </span>
+            {% elif patient.status == "discharged" %}
+              <span class="badge bg-danger">
+                <i class="bi bi-check-circle"></i> Discharged
+              </span>
+            {% else %}
+              <span class="badge bg-info">
+                {{ patient.get_status_display }}
+              </span>
+            {% endif %}
+          </td>
+
+          <td>{{ patient.contact }}</td>
+
+          <td class="text-end text-muted">
+            {{ patient.admission_date }}
+          </td>
+        </tr>
+
+        {% empty %}
+        <tr>
+          <td colspan="6" class="text-center text-muted py-4">
+            No patients found.
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>
+
+{% endblock %}

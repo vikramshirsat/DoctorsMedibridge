@@ -1,0 +1,24 @@
+{% extends "master.html" %}
+{% block content %}
+
+<div class="container mt-5">
+    <h2 class="text-center mb-4">👨‍⚕️ OPD Daily Analysis</h2>
+
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+
+            <div class="card shadow p-4 text-center">
+                <h4>Total Patients Today</h4>
+                <h2 class="text-primary">{{ total_patients }}</h2>
+            </div>
+
+            <div class="card shadow p-4 text-center mt-4">
+                <h4>Total Money Collected Today</h4>
+                <h2 class="text-success">₹ {{ total_collection }}</h2>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

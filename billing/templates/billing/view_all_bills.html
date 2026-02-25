@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Pharmacy Billing System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #eef2ff, #f8fbff);
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .navbar {
+            background: linear-gradient(90deg, #0d6efd, #0a58ca);
+        }
+
+        .icon-circle {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: #e9f2ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 28px;
+            color: #0d6efd;
+        }
+
+        .navbar .btn-light {
+            border-radius: 20px;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            color: #ffc107 !important;
+        }
+
+        .main-card {
+            border-radius: 20px;
+            border: none;
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .section-header {
+            font-weight: 600;
+            color: #0d6efd;
+        }
+
+        .search-box input {
+            border-radius: 25px;
+            padding-left: 15px;
+        }
+
+        .search-box button {
+            border-radius: 25px;
+            padding: 6px 20px;
+        }
+
+        .table thead {
+            background: linear-gradient(90deg, #0d6efd, #0a58ca);
+            color: white;
+        }
+
+        .table tbody tr {
+            transition: 0.2s;
+        }
+
+        .table tbody tr:hover {
+            background-color: #f1f6ff;
+        }
+
+        .badge-total {
+            font-size: 14px;
+            padding: 6px 12px;
+            border-radius: 20px;
+        }
+
+        .action-btn {
+            border-radius: 20px;
+            padding: 5px 12px;
+        }
+
+        .pagination-btn {
+            border-radius: 20px;
+        }
+    </style>
+
+</head>
+
+<body class="bg-light">
+
+    <header>
+        <!-- NAVBAR -->
+        <nav class="navbar navbar-expand-lg navbar-dark">
+            <div class="container">
+                <a class="navbar-brand fw-bold" href="#">💊 Pharmacy Billing System</a>
+
+                <!-- Mobile Toggle -->
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <!-- Right Side Menu -->
+                <div class="collapse navbar-collapse" id="navbarContent">
+                    <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                        <li class="nav-item">
+                            <a class="nav-link px-3 text-white" href="{% url 'pharmacy_home' %}">
+                                <i class="bi bi-speedometer2 me-1"></i> Dashboard
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="btn btn-light btn-sm ms-lg-3 mt-2 mt-lg-0" href="{%  url 'logout' %}">
+                                <i class="bi bi-box-arrow-right me-1"></i> Logout
+                            </a>
+                        </li>
+
+                    </ul>
+                </div>
+
+            </div>
+        </nav>
+    </header>
+
+
+    <main>
+        <div class="container mt-5 mb-5">
+
+            <div class="card main-card shadow-lg p-4">
+
+                <!-- HEADER -->
+                <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap">
+                    <h4 class="section-header mb-2">
+                        <i class="bi bi-receipt me-2"></i> All Bills
+                    </h4>
+
+                    <form method="GET" class="d-flex search-box">
+                        <input type="text" name="q" value="{{ request.GET.q }}" class="form-control me-2"
+                            placeholder="Search patient or invoice...">
+                        <button class="btn btn-primary" type="submit">
+                            <i class="bi bi-search"></i>
+                        </button>
+                    </form>
+                </div>
+
+                <div class="mb-3 text-muted">
+                    Total Bills: <strong>{{ page_obj.paginator.count }}</strong>
+                </div>
+
+                <!-- TABLE -->
+                <div class="table-responsive">
+                    <table class="table align-middle">
+                        <thead>
+                            <tr>
+                                <th class="text-center">Invoice No.</th>
+                                <th class="text-center">Patient Name</th>
+                                <th class="text-center">Date</th>
+                                <th class="text-center">Total</th>
+                                <th class="text-center">Payment Status</th>
+                                <th class="text-center">View</th>
+                                <th class="text-center">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for bill in page_obj %}
+                            <tr>
+                                <td class="text-center fw-semibold">
+                                    {{ bill.invoice_no }}
+                                </td>
+
+                                <td class="text-center">
+                                    {{ bill.patient_name }}
+                                </td>
+
+                                <td class="text-center">
+                                    {{ bill.created_at|date:"d M Y" }}
+                                </td>
+
+                                <td class="text-center">
+                                    <span class="badge bg-success badge-total">
+                                        ₹ {{ bill.grand_total_amount|floatformat:2 }}
+                                    </span>
+                                </td>
+
+                                <td class="text-center">
+                                    {% if bill.payment_status == "Paid" %}
+                                    <span class="badge bg-success">
+                                        <i class="bi bi-check-circle-fill"></i> Paid
+                                    </span>
+                                    {% else %}
+                                    <span class="badge bg-danger">
+                                        <i class="bi bi-clock-fill"></i> Pending
+                                    </span>
+                                    {% endif %}
+                                </td>
+
+                                <td class="text-center">
+                                    <a href="{% url 'bill_summary' bill.id %}" class="btn btn-sm btn-outline-primary">
+                                        <i class="bi bi-eye"></i> View
+                                    </a>
+                                </td>
+
+                                <td class="text-center">
+                                    <a href="{% url 'update_bill' bill.id %}"
+                                        class="btn btn-sm btn-outline-warning action-btn me-2">
+                                        <i class="bi bi-pencil-square"></i> Update
+                                    </a>
+
+                                    <form method="POST" action="{% url 'delete_bill' bill.id %}"
+                                        style="display:inline;">
+                                        {% csrf_token %}
+                                        <button type="submit" class="btn btn-sm btn-outline-danger action-btn"
+                                            onclick="return confirm('Delete this bill?');">
+                                            <i class="bi bi-trash"></i> Delete
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="5" class="text-center py-4 text-muted">
+                                    No bills found
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- PAGINATION -->
+                <div class="d-flex justify-content-between align-items-center mt-4 flex-wrap">
+
+                    <div>
+                        Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+                    </div>
+
+                    <div>
+                        {% if page_obj.has_previous %}
+                        <a class="btn btn-outline-primary pagination-btn me-2"
+                            href="?page={{ page_obj.previous_page_number }}&q={{ request.GET.q }}">
+                            Previous
+                        </a>
+                        {% endif %}
+
+                        {% if page_obj.has_next %}
+                        <a class="btn btn-outline-primary pagination-btn"
+                            href="?page={{ page_obj.next_page_number }}&q={{ request.GET.q }}">
+                            Next
+                        </a>
+                        {% endif %}
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+</body>
+
+</html>

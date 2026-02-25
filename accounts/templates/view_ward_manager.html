@@ -1,0 +1,66 @@
+{% extends 'master.html' %}
+{% block content %}
+
+<div class="container mt-5 d-flex justify-content-center">
+    
+    {% for w in ward_manager %}
+    <div class="card shadow-lg border-0 rounded-4 p-4" style="width: 70%;">
+
+        <div class="row align-items-center">
+            
+            <!-- Profile Image Section -->
+            {% comment %} <div class="col-md-4 text-center">
+                {% if w.photo %}
+                    <img src="{{ w.photo.url }}" 
+                         class="rounded-circle shadow"
+                         width="200" height="200"
+                         style="object-fit: cover;">
+                {% else %}
+                    <img src="https://via.placeholder.com/200"
+                         class="rounded-circle shadow">
+                {% endif %}
+            </div> {% endcomment %}
+
+            <!-- Profile Details Section -->
+            <div class="col-md-8">
+                <h2 class="fw-bold text-primary mb-3">{{ w.name }}</h2>
+                
+                <hr>
+
+                <div class="row mb-2">
+                    <div class="col-5 fw-bold">📱 Mobile:</div>
+                    <div class="col-7">{{ w.mobile_number }}</div>
+                </div>
+
+                <div class="row mb-2">
+                    <div class="col-5 fw-bold">🆔 Aadhar:</div>
+                    <div class="col-7">{{ w.aadhar_number }}</div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-5 fw-bold">📅 Joining Date:</div>
+                    <div class="col-7">{{ w.joining_date }}</div>
+                </div>
+
+                <div class="mt-4">
+                    <a href="{% url 'update_ward_manager' w.id %}" 
+                       class="btn btn-warning px-4 me-2">
+                       Update
+                    </a>
+
+                    <a href="{% url 'delete_ward_manager' w.id %}" 
+                       class="btn btn-danger px-4"
+                       onclick="return confirm('Are you sure?')">
+                       Delete
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+    {% endfor %}
+
+</div>
+
+{% endblock %}

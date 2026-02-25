@@ -1,0 +1,42 @@
+{% extends "master.html" %}
+{% block content %}
+
+<div class="container mt-5">
+    <div class="card p-4 shadow-lg border-0">
+        <h4 class="text-warning fw-bold">✏ Update Pharmacy Head</h4>
+        <hr>
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <input type="text" name="name" 
+                   value="{{ pharmacy_head.name }}" 
+                   class="form-control mb-3" required>
+
+            <input type="text" name="mobile" 
+                   value="{{ pharmacy_head.mobile_number }}" 
+                   class="form-control mb-3" required>
+
+            <input type="text" name="aadhar" 
+                   value="{{ pharmacy_head.aadhar_number }}" 
+                   class="form-control mb-3" required>
+
+            <input type="text" name="address" 
+                   value="{{ pharmacy_head.address }}" 
+                   class="form-control mb-3" required>
+
+            <input type="date" name="joining_date" 
+                   value="{{ pharmacy_head.joining_date|date:'Y-m-d' }}" 
+                   class="form-control mb-3" required>
+
+            <input type="file" name="photo" class="form-control mb-3">
+
+            <button type="submit" class="btn btn-warning w-100">
+                Update
+            </button>
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

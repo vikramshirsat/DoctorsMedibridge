@@ -1,0 +1,42 @@
+{% extends "master.html" %}
+{% block content %}
+
+<div class="container mt-5">
+    <div class="card p-4 shadow-lg border-0">
+        <h4 class="text-warning fw-bold">✏ Update Staff Head</h4>
+        <hr>
+
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+
+            <input type="text" name="name" 
+                   value="{{ staff_head.name }}" 
+                   class="form-control mb-3" required>
+
+            <input type="number" name="mobile" 
+                   value="{{ staff_head.mobile_number }}" 
+                   class="form-control mb-3" required max_length='10'>
+
+            <input type="number" name="aadhar" 
+                   value="{{ staff_head.aadhar_number }}" 
+                   class="form-control mb-3" required max_length='12'>
+
+            {% comment %} <input type="text" name="address" 
+                   value="{{ staff_head.address }}" 
+                   class="form-control mb-3" required> {% endcomment %}
+
+            <input type="date" name="joining_date" 
+                   value="{{ staff_head.joining_date|date:'Y-m-d' }}" 
+                   class="form-control mb-3" required>
+
+            <input type="file" name="photo" class="form-control mb-3">
+
+            <button type="submit" class="btn btn-warning w-100">
+                Update
+            </button>
+        </form>
+
+    </div>
+</div>
+
+{% endblock %}

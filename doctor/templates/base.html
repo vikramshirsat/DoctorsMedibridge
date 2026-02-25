@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Doctor Panel{% endblock %}</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet"/>
+
+  <style>
+    :root {
+      --primary-blue: #1e5fa6;
+      --navy: #0b2f57;
+      --light-blue: #eaf3ff;
+      --shadow: 0 10px 30px rgba(0,0,0,0.08);
+    }
+
+    body {
+      background: #f4f7fb;
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    /* ===== Sidebar ===== */
+    .sidebar {
+      width: 250px;
+      min-height: 100vh;
+      background: linear-gradient(180deg, var(--navy), var(--primary-blue));
+      color: #fff;
+      transition: all 0.3s ease;
+      position: fixed;
+      left: 0;
+      top: 0;
+      padding: 20px;
+    }
+
+    .sidebar.collapsed {
+      width: 80px;
+    }
+
+    .sidebar h4 {
+      font-weight: 700;
+    }
+
+    .sidebar a {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      color: #dbeaff;
+      text-decoration: none;
+      transition: 0.3s;
+      font-weight: 500;
+    }
+
+    .sidebar a:hover {
+      background: rgba(255,255,255,0.15);
+      transform: translateX(4px);
+    }
+
+    .sidebar a.active {
+      background: rgba(255,255,255,0.25);
+      color: #fff;
+    }
+
+    .sidebar.collapsed span {
+      display: none;
+    }
+
+    .sidebar.collapsed .sidebar-meta {
+      display: none;
+    }
+
+    .doctor-meta {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 18px;
+    }
+
+    .doctor-meta .meta-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #eef5ff;
+      line-height: 1.25;
+    }
+
+    .doctor-meta .meta-row + .meta-row {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.25);
+    }
+
+    .doctor-meta .meta-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      opacity: 0.9;
+      margin-right: 2px;
+    }
+
+    .doctor-meta .meta-value {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #fff;
+      word-break: break-word;
+    }
+
+    /* ===== Main ===== */
+    .main-content {
+      margin-left: 250px;
+      padding: 25px;
+      transition: 0.3s;
+    }
+
+    .main-content.expanded {
+      margin-left: 80px;
+    }
+
+    /* ===== Topbar ===== */
+    .topbar {
+      background: #fff;
+      padding: 15px 20px;
+      border-radius: 15px;
+      box-shadow: var(--shadow);
+      margin-bottom: 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* ===== Cards ===== */
+    .stat-card {
+      background: #fff;
+      border: none;
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      transition: 0.3s;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-5px);
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- ===== Sidebar ===== -->
+  <div class="sidebar" id="sidebar">
+
+    <h4 class="mb-1">HMS Care</h4>
+    <div class="sidebar-meta doctor-meta">
+      <div class="meta-row">
+        <i class="bi bi-person-badge-fill"></i>
+        <span class="meta-label">Doctor</span>
+        <span class="meta-value">
+          {% if opd_doctor and opd_doctor.doctor_name %}
+            {{ opd_doctor.doctor_name }}
+          {% elif request.user.get_full_name %}
+            Dr. {{ request.user.get_full_name }}
+          {% else %}
+            Dr. {{ request.user.username }}
+          {% endif %}
+        </span>
+      </div>
+      <div class="meta-row">
+        <i class="bi bi-building"></i>
+        <span class="meta-label">Dept</span>
+        <span class="meta-value">
+          {% if opd_doctor and opd_doctor.specialization %}
+            {{ opd_doctor.specialization }}
+          {% else %}
+            Not Assigned
+          {% endif %}
+        </span>
+      </div>
+    </div>
+
+    <a href="{% url 'doctor_dashboard' %}"
+       class="{% if request.resolver_match.url_name == 'doctor_dashboard' %}active{% endif %}">
+      <i class="bi bi-speedometer2"></i> <span>Dashboard</span>
+    </a>
+
+    <a href="{% url 'patients_list' %}"
+       class="{% if request.resolver_match.url_name == 'patients_list' %}active{% endif %}">
+      <i class="bi bi-people"></i> <span>Patients</span>
+    </a>
+
+    <a href="{% url 'discharged_patients_list' %}"
+       class="{% if request.resolver_match.url_name == 'discharged_patients_list' %}active{% endif %}">
+      <i class="bi bi-check-circle"></i> <span>Discharged</span>
+    </a>
+
+    <a href="{% url 'patient_add' %}"
+       class="{% if request.resolver_match.url_name == 'patient_add' %}active{% endif %}">
+      <i class="bi bi-person-plus"></i> <span>Add Patient</span>
+    </a>
+
+    <a href="{% url 'doctor_change_password' %}"
+       class="{% if request.resolver_match.url_name == 'doctor_change_password' %}active{% endif %}">
+      <i class="bi bi-key"></i> <span>Change Password</span>
+    </a>
+
+    <hr class="text-light">
+
+    <form method="post" action="{% url 'doctor_logout' %}">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-outline-light btn-sm w-100 d-flex align-items-center justify-content-center gap-2">
+        <i class="bi bi-box-arrow-right"></i> <span>Logout</span>
+      </button>
+    </form>
+
+  </div>
+
+  <!-- ===== Main Content ===== -->
+  <div class="main-content" id="mainContent">
+
+    <div class="topbar">
+      <div class="d-flex align-items-center gap-3">
+        <button class="btn btn-light" id="toggleSidebar">
+          <i class="bi bi-list"></i>
+        </button>
+
+        <h5 class="mb-0 fw-bold">{% block header %}Dashboard{% endblock %}</h5>
+      </div>
+
+      <span class="badge bg-primary">
+        {{ request.user.username }}
+      </span>
+    </div>
+
+    {% if messages %}
+      {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}">
+          {{ message }}
+        </div>
+      {% endfor %}
+    {% endif %}
+
+    {% block content %}{% endblock %}
+
+  </div>
+
+  <!-- JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    const toggleBtn = document.getElementById("toggleSidebar");
+    const sidebar = document.getElementById("sidebar");
+    const mainContent = document.getElementById("mainContent");
+
+    toggleBtn.addEventListener("click", function() {
+      sidebar.classList.toggle("collapsed");
+      mainContent.classList.toggle("expanded");
+    });
+  </script>
+
+</body>
+</html>

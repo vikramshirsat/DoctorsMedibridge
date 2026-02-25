@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Ward Management | Hospital Admin</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        :root {
+            --primary-blue: #0d6efd;
+            --soft-bg: #f8f9fc;
+            --card-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.1);
+        }
+
+        body {
+            background-color: var(--soft-bg);
+            font-family: 'Inter', sans-serif;
+            color: #4e5e7a;
+        }
+
+        .stat-card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: var(--card-shadow);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .icon-box {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .btn-admit {
+            background: linear-gradient(45deg, #0d6efd, #0043a8);
+            border: none;
+            font-weight: 600;
+            padding: 1rem;
+        }
+
+        .search-container {
+            position: relative;
+        }
+
+        .search-container i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #adb5bd;
+        }
+
+        .search-container input {
+            padding-left: 45px;
+            border-radius: 10px;
+            border: 1px solid #e3e6f0;
+        }
+
+        .table-container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: var(--card-shadow);
+            border: none;
+        }
+
+        .table thead th {
+            background-color: #f8f9fc;
+            color: #4e73df;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.05rem;
+            border-bottom: 2px solid #e3e6f0;
+        }
+
+        .progress {
+            height: 10px;
+            background-color: #eaecf4;
+            border-radius: 5px;
+        }
+
+        .badge-status {
+            padding: 0.5em 0.8em;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body class="container-fluid py-4 px-lg-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-5">
+        <div>
+            <h1 class="h3 mb-0 text-gray-800 fw-bold">🏥 Ward Analytics</h1>
+            <p class="text-muted mb-0">Real-time occupancy and bed management</p>
+        </div>
+
+        <!-- ✅ Logout + Admit Button -->
+        <div>
+            <form method="POST" action="{% url 'logout' %}" class="d-inline">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-primary">Logout</button>
+            </form>
+
+            <a href="{% url 'admit_patient' %}" class="btn btn-primary btn-admit px-4 shadow-sm">
+                <i class="fas fa-plus-circle me-2"></i>Admit Patient
+            </a>
+        </div>
+    </div>
+
+    <!-- ✅ Success Message -->
+    {% if messages %}
+    <div class="mb-4">
+        {% for message in messages %}
+        <div class="alert alert-success alert-dismissible fade show shadow-sm" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <div class="row g-4 mb-4">
+        <div class="col-xl-3 col-md-6">
+            <div class="card stat-card h-100 p-3">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                        <div class="text-xs font-weight-bold text-success text-uppercase mb-1">Available</div>
+                        <h3 class="fw-bold mb-0 text-dark">{{ available }}</h3>
+                    </div>
+                    <div class="icon-box bg-success-subtle text-success">
+                        <i class="fas fa-bed"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+            <div class="card stat-card h-100 p-3 border-left-danger">
+                <div class="d-flex align-items-center justify-content-between">
+                    <div>
+                        <div class="text-xs font-weight-bold text-danger text-uppercase mb-1">Occupied</div>
+                        <h3 class="fw-bold mb-0 text-dark">{{ occupied }}</h3>
+                    </div>
+                    <div class="icon-box bg-danger-subtle text-danger">
+                        <i class="fas fa-user-injured"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 🔵 FULL ORIGINAL TABLE -->
+    <div class="table-container p-0 overflow-hidden">
+        <div class="p-3 border-bottom d-flex justify-content-between align-items-center">
+            <h5 class="mb-0 fw-bold">🏨 Wards Overview</h5>
+            <span class="badge bg-primary rounded-pill">{{ wards|length }} Active Wards</span>
+        </div>
+
+        <table class="table table-hover align-middle mb-0" id="wardTable">
+            <thead>
+                <tr>
+                    <th class="ps-4">Ward Name</th>
+                    <th>Type</th>
+                    <th>Floor</th>
+                    <th>Occupancy Status</th>
+                    <th>Severity</th>
+                    <th class="text-end pe-4">Manage</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for ward in wards %}
+                <tr onclick="location.href='{% url 'ward_detail' ward.id %}'" style="cursor: pointer;">
+                    <td class="ps-4">
+                        <div class="ward-name fw-bold text-dark">{{ ward.name }}</div>
+                        <div class="text-muted x-small">Hospital ID: #W{{ ward.id }}</div>
+                    </td>
+                    <td class="ward-type">
+                        <span class="text-muted">{{ ward.get_ward_type_display }}</span>
+                    </td>
+                    <td><span class="badge bg-light text-dark">Floor {{ ward.floor_number }}</span></td>
+                    <td style="min-width: 180px;">
+                        <div class="d-flex align-items-center">
+                            <span class="me-2 small fw-bold">{{ ward.occupancy_percentage }}%</span>
+                            <div class="progress flex-grow-1">
+                                <div class="progress-bar rounded-pill 
+                                    {% if ward.occupancy_percentage < 50 %}bg-success
+                                    {% elif ward.occupancy_percentage < 80 %}bg-warning
+                                    {% else %}bg-danger{% endif %}"
+                                    style="width: {{ ward.occupancy_percentage }}%">
+                                </div>
+                            </div>
+                        </div>
+                    </td>
+                    <td>
+                        {% if ward.occupancy_percentage < 50 %}
+                        <span class="badge bg-success-subtle text-success badge-status">NORMAL</span>
+                        {% elif ward.occupancy_percentage < 80 %}
+                        <span class="badge bg-warning-subtle text-warning badge-status">BUSY</span>
+                        {% else %}
+                        <span class="badge bg-danger-subtle text-danger badge-status">CRITICAL</span>
+                        {% endif %}
+                    </td>
+                    <td class="text-end pe-4" onclick="event.stopPropagation()">
+                        <a href="{% url 'ward_detail' ward.id %}"
+                            class="btn btn-sm btn-light border text-primary rounded-pill px-3">
+                            Details <i class="fas fa-arrow-right ms-1 small"></i>
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <footer class="text-center mt-5 text-muted small">
+        &copy; 2026 Hospital Management System v2.0 • Last Refreshed: Just Now
+    </footer>
+
+    <script>
+        const searchInput = document.getElementById("searchInput");
+        const typeFilter = document.getElementById("typeFilter");
+        const rows = document.querySelectorAll("#wardTable tbody tr");
+
+        function filterTable() {
+            const searchText = searchInput ? searchInput.value.toLowerCase() : "";
+            const selectedType = typeFilter ? typeFilter.value.toLowerCase() : "";
+
+            rows.forEach(row => {
+                const name = row.querySelector(".ward-name").innerText.toLowerCase();
+                const type = row.querySelector(".ward-type").innerText.toLowerCase();
+                row.style.display = (name.includes(searchText) &&
+                    (!selectedType || type.includes(selectedType))) ? "" : "none";
+            });
+        }
+
+        if (searchInput) searchInput.addEventListener("keyup", filterTable);
+        if (typeFilter) typeFilter.addEventListener("change", filterTable);
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

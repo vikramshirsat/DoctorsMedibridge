@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Update Staff - Staff Management</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(to right, #e3f2fd, #ffffff);
+            min-height: 100vh;
+        }
+
+        .card {
+            border-radius: 20px;
+            border: none;
+        }
+
+        .card h3 {
+            font-weight: 600;
+            color: #0d6efd;
+        }
+
+        .form-control {
+            border-radius: 10px;
+        }
+
+        .btn-success {
+            border-radius: 10px;
+            font-weight: 500;
+            padding: 10px;
+            transition: 0.3s;
+        }
+
+        .btn-success:hover {
+            background-color: #198754;
+            transform: scale(1.03);
+        }
+
+        .shadow-custom {
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar {
+            background: linear-gradient(90deg, #0d6efd, #6610f2);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            padding: 0.7rem 1rem;
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+
+        .navbar-nav .nav-link {
+            color: #fff !important;
+            font-weight: 500;
+            margin-right: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: #ffc107 !important;
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark shadow">
+        <div class="container">
+            <a class="navbar-brand fw-bold">Staff Management</a>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'staff_home' %}">HOME</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'view_staff' %}">VIEW STAFF</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Update Form -->
+    <div class="container d-flex justify-content-center align-items-center mt-5">
+        <div class="card shadow-custom p-4" style="max-width:520px; width:100%;">
+            <h3 class="text-center mb-4">
+                <i class="bi bi-pencil-square"></i> Update Staff
+            </h3>
+
+            <!-- IMPORTANT FIX -->
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <!-- Name -->
+                <div class="mb-3">
+                    <label class="form-label">Name</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-person"></i></span>
+                        <input type="text" name="name" class="form-control" value="{{ staff.name }}" required>
+                    </div>
+                </div>
+
+                <!-- Age -->
+                <div class="mb-3">
+                    <label class="form-label">Age</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-person-badge"></i></span>
+                        <input type="number" name="age" class="form-control" value="{{ staff.age }}" required>
+                    </div>
+                </div>
+
+                <!-- Gender -->
+                <div class="mb-3">
+                    <label class="form-label">Gender</label>
+                    <div class="input-group">
+                        <span class="input-group-text">
+                            <i class="bi bi-gender-ambiguous"></i>
+                        </span>
+                        <select name="gender" class="form-select">
+    <option value="Male" {% if staff.gender == "Male" %}selected{% endif %}>Male</option>
+    <option value="Female" {% if staff.gender == "Female" %}selected{% endif %}>Female</option>
+    <option value="Other" {% if staff.gender == "Other" %}selected{% endif %}>Other</option>
+</select>
+                    </div>
+                </div>
+
+                
+
+                <!-- Mobile -->
+                <div class="mb-3">
+                    <label class="form-label">Mobile Number</label>
+                    <div class="input-group">
+                        <span class="input-group-text">
+                            <i class="bi bi-telephone"></i>
+                        </span>
+                        <input type="tel" name="mobile" class="form-control" value="{{ staff.mobile }}"
+                            pattern="[0-9]{10}" maxlength="10" required>
+                    </div>
+                </div>
+
+                <!-- Aadhar -->
+                <div class="mb-3">
+                    <label class="form-label">Aadhar</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-card-text"></i></span>
+                        <input type="text" name="aadhar" class="form-control" value="{{ staff.aadhar }}" maxlength="12"
+                            required>
+                    </div>
+                </div>
+
+                <!-- Role (FIXED NAME) -->
+                <div class="mb-3">
+                    <label class="form-label">Role</label>
+                    <div class="input-group">
+                        <span class="input-group-text">
+                            <i class="bi bi-briefcase"></i>
+                        </span>
+                        <select name="role" class="form-select" required>
+    <option value="Nurse" {% if staff.role == "Nurse" %}selected{% endif %}>Nurse</option>
+    <option value="Helper" {% if staff.role == "Helper" %}selected{% endif %}>Helper</option>
+    <option value="Junior Assistant" {% if staff.role == "Junior Assistant" %}selected{% endif %}>Junior Assistant</option>
+    <option value="Senior Assistant" {% if staff.role == "Senior Assistant" %}selected{% endif %}>Senior Assistant</option>
+    <option value="Sweeper" {% if staff.role == "Sweeper" %}selected{% endif %}>Sweeper</option>
+</select>
+                    </div>
+                </div>
+
+                <!-- Department -->
+                <div class="mb-3">
+                    <label class="form-label">Department</label>
+                    <div class="input-group">
+                        <span class="input-group-text">
+                            <i class="bi bi-building"></i>
+                        </span>
+                        <select name="department" class="form-select" required>
+    <option value="ENT" {% if staff.department == "ENT" %}selected{% endif %}>ENT</option>
+    <option value="Dentist" {% if staff.department == "Dentist" %}selected{% endif %}>Dentist</option>
+    <option value="Pharmacist" {% if staff.department == "Pharmacist" %}selected{% endif %}>Pharmacist</option>
+    <option value="Pediatrics" {% if staff.department == "Pediatrics" %}selected{% endif %}>Pediatrics</option>
+    <option value="Ortho" {% if staff.department == "Ortho" %}selected{% endif %}>Ortho</option>
+    <option value="Radiologist" {% if staff.department == "Radiologist" %}selected{% endif %}>Radiologist</option>
+    <option value="ICU" {% if staff.department == "ICU" %}selected{% endif %}>ICU</option>
+    <option value="Cardiologist" {% if staff.department == "Cardiologist" %}selected{% endif %}>Cardiologist</option>
+    <option value="Pathology" {% if staff.department == "Pathology" %}selected{% endif %}>Pathology</option>
+</select>
+                    </div>
+                </div>
+
+                <!-- Address -->
+                <div class="mb-4">
+                    <label class="form-label">Address</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-geo-alt"></i></span>
+                        <textarea name="address" class="form-control" rows="3" required>{{ staff.address }}</textarea>
+                    </div>
+                </div>
+
+                <!-- Current Photo -->
+                <div class="mb-3">
+                    <label class="form-label">Current Photo</label><br>
+                    {% if staff.photo %}
+                    <img src="{{ staff.photo.url }}" width="120" class="mb-2 rounded">
+                    {% endif %}
+                </div>
+
+                <!-- Change Photo -->
+                <div class="mb-3">
+                    <label class="form-label">Change Photo</label>
+                    <div class="input-group">
+                        <span class="input-group-text">
+                            <i class="bi bi-image"></i>
+                        </span>
+                        <input type="file" name="photo" class="form-control" accept="image/*">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-success w-100">
+                    <i class="bi bi-check-circle"></i> Update Staff
+                </button>
+
+            </form>
+        </div>
+    </div>
+
+    <!-- ✅ SUCCESS TOAST -->
+{% if messages %}
+<div class="position-fixed top-0 start-50 translate-middle-x p-3" style="z-index: 9999; margin-top: 20px;">
+    {% for message in messages %}
+    <div class="toast align-items-center text-bg-success border-0 shadow-lg" role="alert" data-bs-delay="3000"
+        data-bs-autohide="true">
+        <div class="d-flex">
+            <div class="toast-body">
+                <i class="bi bi-check-circle-fill me-2"></i>
+                {{ message }}
+            </div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+    <!-- Bootstrap JS (ONLY ONCE) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            var toastElList = [].slice.call(document.querySelectorAll('.toast'));
+            toastElList.forEach(function (toastEl) {
+                var toast = new bootstrap.Toast(toastEl);
+                toast.show();
+            });
+        });
+    </script>
+
+
+</body>
+
+</html>

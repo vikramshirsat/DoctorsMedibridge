@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Confirm Discharge | HMS</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f0f2f5;
+            font-family: 'Inter', sans-serif;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .discharge-card {
+            border: none;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+
+        .patient-header {
+            background: linear-gradient(135deg, #dc3545, #a71d2a);
+            padding: 40px;
+            text-align: center;
+            color: white;
+        }
+
+        .avatar-circle {
+            width: 80px;
+            height: 80px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 2rem;
+            border: 2px solid rgba(255,255,255,0.4);
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px dashed #e9ecef;
+        }
+
+        .checklist-item {
+            background: #fff5f5;
+            border-radius: 12px;
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            transition: all 0.2s;
+            cursor: pointer;
+            border: 1px solid transparent;
+        }
+
+        .checklist-item:hover {
+            border-color: #fab1b1;
+        }
+
+        .form-check-input:checked + .form-check-label {
+            text-decoration: line-through;
+            color: #adb5bd;
+        }
+
+        #dischargeBtn:disabled {
+            filter: grayscale(1);
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body class="container">
+
+<div class="row justify-content-center w-100">
+    <div class="col-md-6 col-lg-5">
+        <div class="card discharge-card">
+            
+            <div class="patient-header">
+                <div class="avatar-circle">
+                    <i class="fas fa-user-injured"></i>
+                </div>
+                <h3 class="fw-bold mb-1">{{ admission.patient }}</h3>
+                <p class="mb-0 opacity-75 small text-uppercase tracking-wider">Final Discharge Process</p>
+            </div>
+
+            <div class="card-body p-4 p-lg-5">
+                <h6 class="fw-bold text-muted mb-4">ADMISSION SUMMARY</h6>
+                
+                <div class="detail-row">
+                    <span class="text-muted"><i class="fas fa-hospital-alt me-2"></i>Ward</span>
+                    <span class="fw-bold">{{ admission.bed.ward.name }}</span>
+                </div>
+                <div class="detail-row">
+                    <span class="text-muted"><i class="fas fa-bed me-2"></i>Bed Number</span>
+                    <span class="fw-bold">#{{ admission.bed.bed_number }}</span>
+                </div>
+                <div class="detail-row mb-4">
+                    <span class="text-muted"><i class="fas fa-calendar-check me-2"></i>Status</span>
+                    <span class="badge bg-danger-subtle text-danger rounded-pill">Awaiting Clearance</span>
+                </div>
+
+                <div class="bg-light p-4 rounded-4 mb-4">
+                    <p class="small fw-bold text-danger mb-3 text-uppercase">Safety Checklist</p>
+                    
+                    <div class="form-check checklist-item">
+                        <input class="form-check-input ms-0 me-2" type="checkbox" id="check1">
+                        <label class="form-check-label small fw-semibold" for="check1">
+                            Medical clearance signed by Doctor
+                        </label>
+                    </div>
+
+                    <div class="form-check checklist-item">
+                        <input class="form-check-input ms-0 me-2" type="checkbox" id="check2">
+                        <label class="form-check-label small fw-semibold" for="check2">
+                            Discharge medications explained to patient
+                        </label>
+                    </div>
+                </div>
+
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="d-grid gap-3">
+                        <button type="submit" id="dischargeBtn" class="btn btn-danger py-3 fw-bold rounded-3 shadow-sm" disabled>
+                            Complete Discharge <i class="fas fa-sign-out-alt ms-2"></i>
+                        </button>
+                        <a href="/" class="btn btn-link text-decoration-none text-muted small">
+                            <i class="fas fa-times me-1"></i> Cancel and go back
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const checks = [document.getElementById('check1'), document.getElementById('check2')];
+    const btn = document.getElementById('dischargeBtn');
+
+    // Button only enables if all checklist items are checked
+    function toggleButton() {
+        const allChecked = checks.every(c => c.checked);
+        btn.disabled = !allChecked;
+        
+        if(allChecked) {
+            btn.classList.add('animate__animated', 'animate__pulse');
+        }
+    }
+
+    checks.forEach(c => c.addEventListener('change', toggleButton));
+</script>
+
+</body>
+</html>

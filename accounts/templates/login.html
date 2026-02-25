@@ -1,0 +1,57 @@
+
+{% extends "master.html" %}
+    {% block content %}
+<div class="login-card">
+    <div class="text-center mb-3">
+        <div class="hospital-icon">🏥</div>
+        <h2>Doctors Medicare</h2>
+        <p>Bridge Between Admin and OPDs</p>
+    </div>
+
+    <!-- Messages -->
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-danger text-center">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <!-- Login Form -->
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="mb-3">
+            <label class="form-label">Username</label>
+            <input type="text" name="username" class="form-control" placeholder="Enter username" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Password</label>
+            <input type="password" name="password" class="form-control" placeholder="Enter password" required>
+        </div>
+
+        <div class="mb-4">
+            <label class="form-label">Login As</label>
+            <select name="role" class="form-control" required>
+                <option value="">-- Select Role --</option>
+                <option value="ADMIN">Admin</option>
+                <option value="OPD">OPD Doctor</option>
+                <option value="STAFF">Staff Head</option>
+                <option value="PHARMACY">Pharmacy</option>
+                <option value="WARD">Ward Manager</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-login w-100 text-dark bg-primary">
+            Login
+        </button>
+    </form>
+
+    <div class="text-center mt-4">
+        <small class="text-muted">
+            © 2026 Doctors Medicare
+        </small>
+    </div>
+</div>
+{% endblock %}

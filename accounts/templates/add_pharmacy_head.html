@@ -1,0 +1,67 @@
+{% extends "master.html" %}
+{% block title %}Add Pharmacy Head{% endblock %}
+{% block content %}
+
+<style>  
+    .form-card {
+        max-width: 600px;
+        margin: auto;
+        border-radius: 15px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+</style>
+
+<div class="card form-card p-4">
+    <h4 class="text-center fw-bold text-primary mb-4">
+        💊 Add Pharmacy Head
+    </h4>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div class="mb-3">
+            <label class="form-label">Full Name</label>
+            <input type="text" name="name" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Mobile Number</label>
+            <input type="text" name="mobile" class="form-control"  maxlength="10"  required maxlength="10">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Aadhar Number</label>
+            <input type="text" name="aadhar" class="form-control" maxlength="12" required>
+        </div>
+        
+        <div class="mb-3">
+            <label class="form-label">Joining Date</label>
+            <input type="date" name="joining_date" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Upload Photo</label>
+            <input type="file" name="photo" class="form-control" required>
+        </div>
+
+        <hr>
+
+        <h6 class="fw-bold text-secondary">Login Credentials</h6>
+
+        <div class="mb-3">
+            <label class="form-label">Username</label>
+            <input type="text" name="username" class="form-control" required>
+        </div>
+
+        <div class="mb-4">
+            <label class="form-label">Password</label>
+            <input type="password" name="password" class="form-control" required>
+        </div>
+
+        <button type="submit" class="btn btn-primary w-100">
+            ➕ Create Pharmacy Head
+        </button>
+    </form>
+</div>
+
+{% endblock %}

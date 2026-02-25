@@ -1,0 +1,277 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Management - View Staff</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+        }
+
+        .navbar {
+            background: linear-gradient(90deg, #0d6efd, #6610f2);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            padding: 0.7rem 1rem;
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+
+        .navbar-nav .nav-link {
+            color: #fff !important;
+            font-weight: 500;
+            margin-right: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: #ffc107 !important;
+            transform: scale(1.1);
+        }
+
+        .staff-img {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand">Staff Management</a>
+            <div class="collapse navbar-collapse">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'staff_home' %}">HOME</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div style="height:90px;"></div>
+
+    
+
+        <!-- ✅ SUCCESS TOAST -->
+{% if messages %}
+<div class="position-fixed top-0 start-50 translate-middle-x p-3" style="z-index: 9999; margin-top: 20px;">
+    {% for message in messages %}
+    <div class="toast align-items-center text-bg-success border-0 shadow-lg" role="alert" data-bs-delay="3000"
+        data-bs-autohide="true">
+        <div class="d-flex">
+            <div class="toast-body">
+                <i class="bi bi-check-circle-fill me-2"></i>
+                {{ message }}
+            </div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+    <!-- Bootstrap JS (ONLY ONCE) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            var toastElList = [].slice.call(document.querySelectorAll('.toast'));
+            toastElList.forEach(function (toastEl) {
+                var toast = new bootstrap.Toast(toastEl);
+                toast.show();
+            });
+        });
+    </script>
+
+    <!-- Main Content -->
+    <div class="container mt-2">
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h2>Staff Details</h2>
+            <a href="{% url 'add_staff' %}" class="btn btn-success">Add New Staff</a>
+        </div>
+
+        <div class="card shadow p-4">
+
+            <!-- Search + Sort -->
+            <div class="row mb-3">
+                <div class="col-md-6 mb-2">
+                    <input type="text" id="searchInput" class="form-control"
+                        placeholder="🔍 Search staff by name...">
+                </div>
+
+                <div class="col-md-3 mb-2">
+                    <select id="sortSelect" class="form-select">
+                        <option value="">Sort By</option>
+                        <option value="name_asc">Name (A → Z)</option>
+                        <option value="name_desc">Name (Z → A)</option>
+                    </select>
+                </div>
+            </div>
+
+
+<!-- Role Buttons -->
+<div class="mb-3">
+    <a href="{% url 'view_staff' %}?role=Nurse" class="btn btn-primary me-2 mb-2">
+        Nurse: {{ role_summary.Nurse }}
+    </a>
+    <a href="{% url 'view_staff' %}?role=Helper" class="btn btn-secondary me-2 mb-2">
+        Helper: {{ role_summary.Helper }}
+    </a>
+    <a href="{% url 'view_staff' %}?role=Junior Assistant" class="btn btn-success me-2 mb-2">
+        Junior Assistant: {{ role_summary.Junior_Assistant }}
+    </a>
+    <a href="{% url 'view_staff' %}?role=Senior Assistant" class="btn btn-warning text-dark me-2 mb-2">
+        Senior Assistant: {{ role_summary.Senior_Assistant }}
+    </a>
+    <a href="{% url 'view_staff' %}?role=Sweeper" class="btn btn-danger me-2 mb-2">
+        Sweeper: {{ role_summary.Sweeper }}
+    </a>
+    <a href="{% url 'view_staff' %}" class="btn btn-info text-dark me-2 mb-2">
+        Total Staff: {{ role_summary.Total_Staff }}
+    </a>
+</div>
+
+    
+            
+
+            <!-- Table -->
+            <div class="table-responsive">
+                <table id="staffTable" class="table table-bordered align-middle text-center">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>ID</th>
+                            <th>Photo</th>
+                            <th>Name</th>
+                            <th>Role</th>
+                            <th>Department</th>
+                            <th>Gender</th>
+                            <!-- <th>DOB</th> -->
+                            <th>Age</th>
+                            <th>Mobile</th>
+                            <th>Aadhar</th>
+                            <th>Address</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for staff in staff_list %}
+                        <tr>
+                            <td>{{ staff.id }}</td>
+
+                            <!-- Photo -->
+                            <td>
+                                {% if staff.photo %}
+                                    <img src="{{ staff.photo.url }}" class="staff-img">
+                                {% else %}
+                                    <img src="{% static 'default.png' %}" class="staff-img">
+                                {% endif %}
+                            </td>
+
+                            <td>{{ staff.name }}</td>
+                            <td>{{ staff.role }}</td>
+                            <td>{{ staff.department }}</td>
+                            <td>{{ staff.gender }}</td>
+                            <!-- <td>{{ staff.dob }}</td> -->
+                            <td>{{ staff.age }}</td>
+                            <td>{{ staff.mobile }}</td>
+                            <td>{{ staff.aadhar }}</td>
+                            <td>{{ staff.address }}</td>
+
+                            <td>
+                                <a href="{% url 'update_staff' staff.id %}"
+                                    class="btn btn-warning btn-sm">Edit</a>
+                                <a href="{% url 'delete_staff' staff.id %}"
+                                    class="btn btn-danger btn-sm"
+                                    onclick="return confirm('Are you sure you want to delete this staff?')">
+                                    Delete
+                                </a>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="11" class="text-center">No staff found.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Auto-hide success message
+        setTimeout(function () {
+            let alerts = document.querySelectorAll('.auto-hide-alert');
+            alerts.forEach(function (alert) {
+                let bsAlert = new bootstrap.Alert(alert);
+                bsAlert.close();
+            });
+        }, 3000);
+
+        // Live Search (Name column index = 2)
+        document.getElementById("searchInput").addEventListener("keyup", function () {
+            let filter = this.value.toLowerCase();
+            let rows = document.querySelectorAll("#staffTable tbody tr");
+
+            rows.forEach(row => {
+                let name = row.cells[2].textContent.toLowerCase();
+                row.style.display = name.includes(filter) ? "" : "none";
+            });
+        });
+
+        // Sort by Name & Role
+        document.getElementById("sortSelect").addEventListener("change", function () {
+            let tbody = document.querySelector("#staffTable tbody");
+            let rows = Array.from(tbody.querySelectorAll("tr"));
+            let order = this.value;
+
+            rows.sort((a, b) => {
+
+                let nameA = a.cells[2].textContent.toLowerCase();
+                let nameB = b.cells[2].textContent.toLowerCase();
+
+                let roleA = a.cells[3].textContent.toLowerCase();
+                let roleB = b.cells[3].textContent.toLowerCase();
+
+                if (order === "name_desc") {
+                    return nameB.localeCompare(nameA);
+                }
+                else if (order === "name_asc") {
+                    return nameA.localeCompare(nameB);
+                }
+                else if (order === "role_desc") {
+                    return roleB.localeCompare(roleA);
+                }
+                else if (order === "role_asc") {
+                    return roleA.localeCompare(roleB);
+                }
+                return 0;
+            });
+
+            tbody.innerHTML = "";
+            rows.forEach(row => tbody.appendChild(row));
+        });
+    </script>
+
+</body>
+</html>
