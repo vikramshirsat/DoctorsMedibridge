@@ -1,57 +1,110 @@
-
 {% extends "master.html" %}
-    {% block content %}
-<div class="login-card">
-    <div class="text-center mb-3">
-        <div class="hospital-icon">🏥</div>
-        <h2>Doctors Medicare</h2>
-        <p>Bridge Between Admin and OPDs</p>
-    </div>
+{% block content %}
 
-    <!-- Messages -->
-    {% if messages %}
-        {% for message in messages %}
-            <div class="alert alert-danger text-center">
-                {{ message }}
+<style>
+    body {
+        background: linear-gradient(135deg, #0d6efd, #6f42c1);
+        min-height: 100vh;
+    }
+
+    .login-container {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .login-card {
+        width: 100%;
+        max-width: 420px;
+        background: #ffffff;
+        padding: 35px;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+        transition: 0.3s ease-in-out;
+    }
+
+    .login-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .hospital-icon {
+        font-size: 50px;
+    }
+
+    .form-control {
+        border-radius: 8px;
+    }
+
+    .btn-login {
+        border-radius: 8px;
+        font-weight: 600;
+        padding: 10px;
+    }
+
+    .form-label {
+        font-weight: 500;
+    }
+</style>
+
+<div class="login-container">
+    <div class="login-card">
+
+        <div class="text-center mb-4">
+            <div class="hospital-icon">🏥</div>
+            <h3 class="mt-2 fw-bold text-primary">Doctors Medicare</h3>
+            <p class="text-muted small">Bridge Between Admin and OPDs</p>
+        </div>
+
+        <!-- Messages -->
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-danger text-center py-2">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <!-- Login Form -->
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label class="form-label">Username</label>
+                <input type="text" name="username" class="form-control"
+                       placeholder="Enter username" required>
             </div>
-        {% endfor %}
-    {% endif %}
 
-    <!-- Login Form -->
-    <form method="POST">
-        {% csrf_token %}
+            <div class="mb-3">
+                <label class="form-label">Password</label>
+                <input type="password" name="password" class="form-control"
+                       placeholder="Enter password" required>
+            </div>
 
-        <div class="mb-3">
-            <label class="form-label">Username</label>
-            <input type="text" name="username" class="form-control" placeholder="Enter username" required>
+            <div class="mb-4">
+                <label class="form-label">Login As</label>
+                <select name="role" class="form-select" required>
+                    <option value="">-- Select Role --</option>
+                    <option value="ADMIN">Admin</option>
+                    <option value="OPD">OPD Doctor</option>
+                    <option value="STAFF">Staff Head</option>
+                    <option value="PHARMACY">Pharmacy</option>
+                    <option value="WARD">Ward Manager</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-login w-100">
+                Login
+            </button>
+        </form>
+
+        <div class="text-center mt-4">
+            <small class="text-muted">
+                © 2026 Doctors Medicare | All Rights Reserved
+            </small>
         </div>
 
-        <div class="mb-3">
-            <label class="form-label">Password</label>
-            <input type="password" name="password" class="form-control" placeholder="Enter password" required>
-        </div>
-
-        <div class="mb-4">
-            <label class="form-label">Login As</label>
-            <select name="role" class="form-control" required>
-                <option value="">-- Select Role --</option>
-                <option value="ADMIN">Admin</option>
-                <option value="OPD">OPD Doctor</option>
-                <option value="STAFF">Staff Head</option>
-                <option value="PHARMACY">Pharmacy</option>
-                <option value="WARD">Ward Manager</option>
-            </select>
-        </div>
-
-        <button type="submit" class="btn btn-login w-100 text-dark bg-primary">
-            Login
-        </button>
-    </form>
-
-    <div class="text-center mt-4">
-        <small class="text-muted">
-            © 2026 Doctors Medicare
-        </small>
     </div>
 </div>
+
 {% endblock %}

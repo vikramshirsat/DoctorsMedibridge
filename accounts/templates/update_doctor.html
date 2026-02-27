@@ -1,77 +1,178 @@
 {% extends "master.html" %}
+{% block title %}Update OPD Doctor{% endblock %}
 {% block content %}
 
-<div class="container mt-4">
-    <h3 class="fw-bold mb-4">✏️ Update Doctor Details</h3>
+<style>
 
-    <form method="POST" enctype="multipart/form-data" class="card p-4 shadow">
-        {% csrf_token %}
+    body {
+        background: linear-gradient(135deg, #eef2ff, #f8fbff);
+        font-family: 'Segoe UI', sans-serif;
+    }
 
-        <div class="row">
+    .page-container {
+        margin-top: 40px;
+        margin-bottom: 40px;
+    }
 
-            <div class="col-md-6 mb-3">
-                <label>Doctor Name</label>
-                <input type="text" name="doctor_name" value="{{ doctor.doctor_name }}" class="form-control" required>
-            </div>
+    .form-card {
+        border: none;
+        border-radius: 18px;
+        background: rgba(255,255,255,0.95);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        overflow: hidden;
+        max-width: 900px;
+        margin: auto;
+    }
 
-            <div class="col-md-6 mb-3">
-                <label>Mobile</label>
-                <input type="text" name="mobile" value="{{ doctor.mobile }}" class="form-control" required>
-            </div>
+    .form-header {
+        background: linear-gradient(90deg, #0d6efd, #6610f2);
+        color: white;
+        padding: 20px;
+        text-align: center;
+    }
 
-            <div class="col-md-6 mb-3">
-                <label>Email</label>
-                <input type="email" name="email" value="{{ doctor.email }}" class="form-control">
-            </div>
+    .form-header h4 {
+        margin-bottom: 0;
+        font-weight: 600;
+    }
 
-            <div class="col-md-6 mb-3">
-                <label>Specialization</label>
-                <input type="text" name="specialization" value="{{ doctor.specialization }}" class="form-control">
-            </div>
+    .section-title {
+        font-weight: 600;
+        color: #0d6efd;
+        border-left: 4px solid #0d6efd;
+        padding-left: 10px;
+        margin-bottom: 15px;
+    }
 
-            <div class="col-md-6 mb-3">
-                <label>Qualification</label>
-                <input type="text" name="qualification" value="{{ doctor.qualification }}" class="form-control">
-            </div>
+    .form-control, .form-select, textarea {
+        border-radius: 10px;
+        padding: 10px;
+        border: 1px solid #e0e6ff;
+        transition: 0.3s;
+    }
 
-            <div class="col-md-6 mb-3">
-                <label>Consultation Fee</label>
-                <input type="number" name="consultation_fee" value="{{ doctor.consultation_fee }}" class="form-control">
-            </div>
+    .form-control:focus, .form-select:focus, textarea:focus {
+        border-color: #0d6efd;
+        box-shadow: 0 0 0 0.15rem rgba(13,110,253,.15);
+    }
 
-            <div class="col-md-6 mb-3">
-                <label>Status</label>
-                <select name="status" class="form-control">
-                    <option value="ACTIVE" {% if doctor.status == "ACTIVE" %}selected{% endif %}>Active</option>
-                    <option value="INACTIVE" {% if doctor.status == "INACTIVE" %}selected{% endif %}>Inactive</option>
-                </select>
-            </div>
+    .btn-update {
+        background: linear-gradient(90deg, #ffc107, #ff9800);
+        color: white;
+        border-radius: 30px;
+        padding: 12px;
+        font-weight: 600;
+        border: none;
+        transition: 0.3s;
+    }
 
-            <div class="col-md-6 mb-3">
-                <label>Address</label>
-                <textarea name="address" class="form-control">{{ doctor.address }}</textarea>
-            </div>
+    .btn-update:hover {
+        transform: scale(1.02);
+        opacity: 0.95;
+        box-shadow: 0 8px 20px rgba(255,193,7,0.25);
+    }
 
-            <div class="col-md-6 mb-3">
-                <label>Current Photo</label><br>
-                {% if doctor.photo %}
-                    <img src="{{ doctor.photo.url }}" width="120" class="rounded shadow">
-                {% else %}
-                    No Photo
-                {% endif %}
-            </div>
+    .btn-cancel {
+        border-radius: 30px;
+        padding: 12px;
+        font-weight: 500;
+    }
 
-            <div class="col-md-6 mb-3">
-                <label>Upload New Photo</label>
-                <input type="file" name="photo" class="form-control">
-            </div>
+</style>
+
+
+<div class="container page-container">
+
+    <div class="card form-card">
+
+        <div class="form-header">
+            <h4>✏️ Update OPD Doctor</h4>
+        </div>
+
+        <div class="card-body p-4">
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <!-- Personal Info -->
+                <div class="section-title">Personal Details</div>
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Doctor Name</label>
+                        <input type="text" name="doctor_name"
+                               value="{{ doctor.doctor_name }}"
+                               class="form-control" required>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Mobile Number</label>
+                        <input type="number" name="mobile"
+                               value="{{ doctor.mobile }}"
+                               maxlength="10"
+                               class="form-control" required>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Email</label>
+                        <input type="email" name="email"
+                               value="{{ doctor.email }}"
+                               class="form-control">
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Specialization</label>
+                        <input type="text" name="specialization"
+                               value="{{ doctor.specialization }}"
+                               class="form-control">
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Consultation Fee (₹)</label>
+                        <input type="number" name="fee"
+                               value="{{ doctor.fee }}"
+                               class="form-control">
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Status</label>
+                        <select name="status" class="form-select">
+                            <option value="ACTIVE"
+                                {% if doctor.status == "ACTIVE" %}selected{% endif %}>
+                                Active
+                            </option>
+                            <option value="INACTIVE"
+                                {% if doctor.status == "INACTIVE" %}selected{% endif %}>
+                                Inactive
+                            </option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="row mt-4">
+                    <div class="col-md-6">
+                        <button type="submit" class="btn btn-update w-100">
+                            Update Doctor
+                        </button>
+                    </div>
+
+                    <div class="col-md-6">
+                        <a href="{% url 'view_opd_doctors' %}"
+                           class="btn btn-secondary w-100 btn-cancel">
+                            Cancel
+                        </a>
+                    </div>
+                </div>
+
+            </form>
 
         </div>
 
-        <button class="btn btn-success">Update Doctor</button>
-        <a href="{% url 'view_doctors' %}" class="btn btn-secondary">Cancel</a>
+    </div>
 
-    </form>
 </div>
 
 {% endblock %}

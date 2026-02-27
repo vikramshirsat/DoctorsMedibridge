@@ -44,8 +44,7 @@ def login_view(request):
         elif role == 'STAFF':
             if hasattr(user, 'staffhead'):
                 login(request, user)
-                # print("Selected Role:", role)
-                return redirect('staff_home')  #change made
+                return redirect('staff_home') 
             else:
                 messages.error(request, "You are not a Staff Head")
 
@@ -109,7 +108,6 @@ def logout_view(request):
 
 @login_required
 def addopd(request):
-    # Only admin allowed
     if not request.user.is_superuser:
         return redirect('login')
 
@@ -127,19 +125,15 @@ def addopd(request):
         password = request.POST.get('password')
         photo = request.FILES.get('photo')
 
-        # Check duplicate username
         if User.objects.filter(username=username).exists():
-            messages.error(request, "Username already exists")
             return redirect('addopd')
 
-        # Create login user
         user = User.objects.create_user(
             username=username,
             password=password,
             email=email
         )
 
-        # Save OPD Doctor
         OPDDoctor.objects.create(
             user=user,
             doctor_name=doctor_name,
@@ -153,8 +147,6 @@ def addopd(request):
             status=status,
             photo=photo
         )
-
-        messages.success(request, "OPD Doctor added successfully")
         return redirect('admin_dashboard')
 
     return render(request, 'addopd.html')
@@ -173,6 +165,47 @@ def generate_password():
 
 
 
+# =================================
+from django.shortcuts import render
+from .models import OPDDoctor
+
+
+def view_opd_doctors(request):
+    doctors = OPDDoctor.objects.all()
+    return render(request, 'showdoctors.html', {'doctors': doctors})
+
+from django.shortcuts import render, get_object_or_404, redirect
+from django.contrib import messages
+from .models import OPDDoctor
+
+
+def update_opd_doctor(request, pk):
+    doctor = get_object_or_404(OPDDoctor, pk=pk)
+
+    if request.method == "POST":
+        doctor.doctor_name = request.POST.get('doctor_name')
+        doctor.mobile = request.POST.get('mobile')
+        doctor.email = request.POST.get('email')
+        doctor.specialization = request.POST.get('specialization')
+        doctor.fee = request.POST.get('fee')
+        doctor.status = request.POST.get('status')
+        doctor.save()
+
+        return redirect('view_opd_doctors')
+
+    return render(request, 'update_doctor.html', {'doctor': doctor})
+
+
+def delete_opd_doctor(request, pk):
+    doctor = get_object_or_404(OPDDoctor, pk=pk)
+    doctor.delete()
+    return redirect('view_opd_doctors')
+
+def delete_opd_doctor(request, pk):
+    doctor = get_object_or_404(OPDDoctor, pk=pk)
+    doctor.delete()
+    return redirect('view_opd_doctors')
+# ==================================
 # Admin check
 def is_admin(user):
     return user.is_authenticated and user.is_superuser
@@ -180,24 +213,19 @@ def is_admin(user):
 @user_passes_test(is_admin)
 def add_pharmacy_head(request):
 
-    # 🚨 Restrict to only ONE Pharmacy Head
     if PharmacyHead.objects.exists():
-        messages.error(request, "Pharmacy Head already exists. Only one allowed.")
         return redirect('admin_dashboard')
 
     if request.method == "POST":
         name = request.POST.get('name')
         mobile = request.POST.get('mobile')
         aadhar = request.POST.get('aadhar')
-        # address = request.POST.get('address')
         joining_date = request.POST.get('joining_date')
         username = request.POST.get('username')
         password = request.POST.get('password')
         photo = request.FILES.get('photo')
 
-        # Prevent duplicate username
         if User.objects.filter(username=username).exists():
-            messages.error(request, "Username already exists")
             return redirect('add_pharmacy_head')
 
         user = User.objects.create_user(
@@ -210,12 +238,10 @@ def add_pharmacy_head(request):
             name=name,
             mobile_number=mobile,
             aadhar_number=aadhar,
-            # address=address,
             joining_date=joining_date,
             photo=photo
         )
 
-        messages.success(request, "Pharmacy Head added successfully")
         return redirect('admin_dashboard')
 
     return render(request, 'add_pharmacy_head.html')
@@ -244,10 +270,7 @@ def update_pharmacy_head(request, id):
 
         if request.FILES.get('photo'):
             pharmacy_head.photo = request.FILES.get('photo')
-
         pharmacy_head.save()
-
-        messages.success(request, "Pharmacy Head updated successfully")
         return redirect('view_pharmacy_head')
 
     return render(request, 'update_pharmacy_head.html', {
@@ -258,27 +281,18 @@ def update_pharmacy_head(request, id):
 @login_required
 @user_passes_test(is_admin)
 def delete_pharmacy_head(request, id):
-
     pharmacy_head = PharmacyHead.objects.get(id=id)
-    pharmacy_head.user.delete()  # also deletes related profile
-
-    messages.success(request, "Pharmacy Head deleted successfully")
+    pharmacy_head.user.delete() 
     return redirect('admin_dashboard')
-
-
 
 def pharmacy_dashboard(request):
     return render(request,'pharmacy_dashboard.html')
-
-# ---------staffhead
 
 @login_required
 @user_passes_test(is_admin)
 def add_staff_head(request):
 
-    # 🚨 Restrict to only ONE Staff Head
     if StaffHead.objects.exists():
-        messages.error(request, "Staff Head already exists. Only one allowed.")
         return redirect('admin_dashboard')
 
     if request.method == "POST":
@@ -292,7 +306,6 @@ def add_staff_head(request):
         photo = request.FILES.get('photo')
 
         if User.objects.filter(username=username).exists():
-            messages.error(request, "Username already exists")
             return redirect('add_staff_head')
 
         user = User.objects.create_user(
@@ -310,7 +323,6 @@ def add_staff_head(request):
             photo=photo
         )
 
-        messages.success(request, "Staff Head added successfully")
         return redirect('admin_dashboard')
 
     return render(request, 'add_staff_head.html')
@@ -341,8 +353,6 @@ def update_staff_head(request, id):
             staff_head.photo = request.FILES.get('photo')
 
         staff_head.save()
-
-        messages.success(request, "Staff Head updated successfully")
         return redirect('view_staff_head')
 
     return render(request, 'update_staff_head.html', {
@@ -355,9 +365,14 @@ def update_staff_head(request, id):
 def delete_staff_head(request, id):
 
     staff_head = StaffHead.objects.get(id=id)
-    staff_head.user.delete()  # deletes linked user automatically
+    staff_head.user.delete() 
+    return redirect('admin_dashboard')
 
-    messages.success(request, "Staff Head deleted successfully")
+@login_required
+@user_passes_test(is_admin)
+def delete_ward_manager(request, id):
+    ward_manager = ward_manager.objects.get(id=id)
+    ward_manager.user.delete() 
     return redirect('admin_dashboard')
 
 
@@ -372,14 +387,9 @@ from django.contrib.auth.models import User
 
 @login_required
 def add_ward_manager(request):
-
-    # Only admin allowed
     if not request.user.is_superuser:
         return redirect('login')
-
-    # 🚨 CHECK IF WARD MANAGER ALREADY EXISTS
     if WardManager.objects.exists():
-        messages.error(request, "Ward Manager already exists. Hospital allows only one Ward Manager.")
         return redirect('admin_dashboard')
 
     if request.method == "POST":
@@ -393,18 +403,14 @@ def add_ward_manager(request):
         joining_date = request.POST.get('joining_date')
         photo = request.FILES.get('photo')
 
-        # Check duplicate username
         if User.objects.filter(username=username).exists():
-            messages.error(request, "Username already exists")
             return redirect('add_ward_manager')
 
-        # Create User
         user = User.objects.create_user(
             username=username,
             password=password
         )
 
-        # Create Ward Manager Profile
         WardManager.objects.create(
             user=user,
             name=name,
@@ -415,7 +421,6 @@ def add_ward_manager(request):
             photo=photo
         )
 
-        messages.success(request, "Ward Manager added successfully")
         return redirect('admin_dashboard')
 
     return render(request, 'add_ward_manager.html')
@@ -444,7 +449,6 @@ def update_ward_manager(request, id):
 
         ward_manager.save()
 
-        messages.success(request, "Ward Manager Updated Successfully")
         return redirect('view_ward_manager')
 
     return render(request, 'update_ward_manager.html', {'ward_manager': ward_manager})
@@ -454,10 +458,8 @@ def update_ward_manager(request, id):
 @user_passes_test(is_admin)
 def delete_ward_manager(request, id):
     ward_manager = get_object_or_404(WardManager, id=id)
-    ward_manager.user.delete()   # This deletes both user and ward manager (if OneToOne)
-    
-    messages.success(request, "Ward Manager Deleted Successfully")
-    return redirect('admin')
+    ward_manager.user.delete() 
+    return redirect('admin_dashboard')
 
 
 
@@ -497,7 +499,7 @@ def view_doctors(request):
 @login_required
 def delete_doctor(request, id):
     doctor = get_object_or_404(OPDDoctor, id=id)
-    doctor.user.delete()   # deletes linked auth user
+    doctor.user.delete()
     doctor.delete()
     return redirect('view_doctors')
 
@@ -521,7 +523,6 @@ def update_doctor(request, id):
         doctor.status = request.POST.get('status')
         doctor.address = request.POST.get('address')
 
-        # PHOTO UPDATE (only if new photo uploaded)
         if request.FILES.get('photo'):
             doctor.photo = request.FILES.get('photo')
 
@@ -534,7 +535,6 @@ def update_doctor(request, id):
 
 
 # ward manager integration parth
-
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib import messages
 from django.utils import timezone
@@ -558,20 +558,10 @@ def ward_dashboard(request):
         }
     )
     
-    
-    
-    
-    
-
 def ward_detail(request, ward_id):
     ward = get_object_or_404(Ward, id=ward_id)
-    
-    # FIX: Removed .select_related('patient') because Bed doesn't have a patient field.
-    # We use select_related('ward') if you need ward info for each bed.
     beds = Bed.objects.filter(ward=ward)
 
-    # Map bed_id → active admission
-    # We include select_related('patient') here because Admission DOES have a patient.
     active_admissions = {
         adm.bed_id: adm
         for adm in Admission.objects.filter(
@@ -592,39 +582,33 @@ def ward_detail(request, ward_id):
 
 def admit_patient(request):
     if request.method == 'POST':
-        # 1. Get New Patient Data
+
         f_name = request.POST.get('first_name')
         l_name = request.POST.get('last_name')
         age = request.POST.get('age')
         gender = request.POST.get('gender')
         
-        # 2. Get Admission Data
         bed_id = request.POST.get('bed')
         notes = request.POST.get('notes')
-
-        # 3. Create the Patient Record first
         new_patient = Patient.objects.create(
             first_name=f_name,
             last_name=l_name,
         )
 
-        # 4. Get the Bed and Create Admission
         bed = get_object_or_404(Bed, id=bed_id)
         Admission.objects.create(
         patient=new_patient,
         bed=bed,
         is_active=True,
-        reason=notes  # Use 'reason' because that's what is in your models.py
+        reason=notes  #
         )
 
-        # 5. Mark Bed as Occupied
         bed.is_occupied = True
         bed.save()
 
         messages.success(request, f"New patient {f_name} {l_name} admitted successfully!")
         return redirect('ward_dashboard')
 
-    # GET request: Show only beds that are empty
     beds = Bed.objects.filter(is_occupied=False).select_related('ward')
     return render(request, 'admit_patient.html', {'beds': beds})
 
@@ -634,12 +618,9 @@ def discharge_patient(request, admission_id):
         id=admission_id,
         is_active=True
     )
-
-    # Simplified: Handle both the confirmation page (POST) and direct link (GET)
-    # depending on how you want your app to behave.
     if request.method == 'POST' or 'confirm' in request.GET:
         ward_id = admission.bed.ward.id
-        admission.discharge() # Ensure this method updates bed.is_occupied = False
+        admission.discharge()
         messages.info(
             request,
             f"Patient {admission.patient} has been discharged."
@@ -680,31 +661,3 @@ def patient_detail(request, id):
 
 
 
-# 3333333333333333333333333333333333333333
-# from django.utils import timezone
-# from django.db.models import Sum, F
-# from .models import Patient
-
-# @login_required
-# @user_passes_test(is_admin)
-# def analysis_dashboard(request):
-
-#     today = timezone.now().date()
-
-#     # All patients today
-#     patients_today = Patient.objects.filter(admission_date=today)
-
-#     # Total patients
-#     total_patients = patients_today.count()
-
-#     # Total collection (sum of consultation fees)
-#     total_collection = patients_today.aggregate(
-#         total=Sum(F('doctor__consultation_fee'))
-#     )['total'] or 0
-
-#     context = {
-#         'total_patients': total_patients,
-#         'total_collection': total_collection,
-#     }
-
-#     return render(request, 'analysis_dashboard.html', context)

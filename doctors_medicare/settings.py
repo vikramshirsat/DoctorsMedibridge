@@ -68,7 +68,7 @@ WSGI_APPLICATION = 'doctors_medicare.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'doctors_medicare_db2',
+        'NAME': 'hospital_database',
         'USER': 'root',
         'PASSWORD': 'root',
         'HOST': 'localhost',
@@ -113,7 +113,6 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 
-
 import os
 
 MEDIA_URL = '/media/'
@@ -123,3 +122,8 @@ SESSION_EXPIRE_AT_BROWSER_CLOSE = True
 
 RAZORPAY_KEY_ID = "rzp_test_SJX6fjvAX7dUxJ"
 RAZORPAY_KEY_SECRET = "752kjuw1HPpBHEpCXEBhJvhg"
+
+
+STATICFILES_DIRS = [
+    BASE_DIR / "static",
+]

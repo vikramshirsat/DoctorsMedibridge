@@ -126,7 +126,8 @@
                     <label class="form-label">Aadhar</label>
                     <div class="input-group">
                         <span class="input-group-text"><i class="bi bi-card-text"></i></span>
-                        <input type="text" name="aadhar" class="form-control" maxlength="12" required>
+                        {% comment %} <input type="number" name="aadhar" class="form-control" maxlength="12" pattern="[0-9]{12}"  inputmode="numeric" required> {% endcomment %}
+                         <input type="text" name="aadhar" class="form-control"  placeholder="XXXXXXXXXXXX" maxlength="12" pattern="\d{12}">
                     </div>
                 </div>
 

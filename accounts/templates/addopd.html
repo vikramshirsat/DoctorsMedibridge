@@ -1,76 +1,175 @@
-
 {% extends "master.html" %}
-    {% block content %}
+{% block content %}
 
-<div class="container py-5">
+<style>
+
+    body {
+        background: linear-gradient(135deg, #eef2ff, #f8fbff);
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    /* Page container spacing */
+    .page-container {
+        margin-top: 40px;
+        margin-bottom: 40px;
+    }
+
+    /* Card styling */
+    .form-card {
+        border: none;
+        border-radius: 18px;
+        background: rgba(255,255,255,0.95);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        overflow: hidden;
+    }
+
+    .form-card-header {
+        background: linear-gradient(90deg, #0d6efd, #6610f2);
+        color: white;
+        padding: 20px;
+        text-align: center;
+    }
+
+    .form-card-header h3 {
+        margin-bottom: 5px;
+        font-weight: 600;
+    }
+
+    .form-card-header p {
+        margin-bottom: 0;
+        opacity: 0.9;
+        font-size: 14px;
+    }
+
+    /* Section titles */
+    .section-title {
+        font-weight: 600;
+        color: #0d6efd;
+        border-left: 4px solid #0d6efd;
+        padding-left: 10px;
+        margin-bottom: 15px;
+    }
+
+    /* Inputs */
+    .form-control, .form-select {
+        border-radius: 10px;
+        padding: 10px;
+        border: 1px solid #e0e6ff;
+        transition: 0.3s;
+    }
+
+    .form-control:focus, .form-select:focus {
+        border-color: #0d6efd;
+        box-shadow: 0 0 0 0.15rem rgba(13,110,253,.15);
+    }
+
+    /* Button */
+    .btn-save {
+        background: linear-gradient(90deg, #0d6efd, #6610f2);
+        color: white;
+        border-radius: 30px;
+        padding: 12px;
+        font-weight: 600;
+        border: none;
+        transition: 0.3s;
+    }
+
+    .btn-save:hover {
+        transform: scale(1.02);
+        opacity: 0.95;
+        box-shadow: 0 8px 20px rgba(13,110,253,0.25);
+    }
+
+</style>
+
+
+<div class="container page-container">
     <div class="row justify-content-center">
-        <div class="col-md-8 col-lg-7">
+        <div class="col-md-9 col-lg-8">
 
-            <div class="card">
-                <div class="card-header">
+            <div class="card form-card">
+
+                <div class="form-card-header">
                     <h3>👨‍⚕️ Add OPD Doctor</h3>
-                    <p class="mb-0">Doctors Medicare – Admin Panel</p>
+                    <p>Doctors MediBridge – Admin Panel</p>
                 </div>
 
                 <div class="card-body p-4">
 
-                    <!-- IMPORTANT: enctype added -->
-                    <form method="POST" enctype="multipart/form-data" >
-                        {% comment %} <form method="POST" enctype="multipart/form-data"> {% endcomment %}
+                    <form method="POST" enctype="multipart/form-data">
 
                         {% csrf_token %}
 
                         <!-- Personal Info -->
-                        <div class="mb-3 section-title">Personal Details</div>
+                        <div class="section-title">Personal Details</div>
 
                         <div class="row">
+
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">Doctor Name</label>
-                                <input type="text" name="doctor_name" class="form-control" placeholder="Dr. Rahul Sharma" required>
+                                <input type="text" name="doctor_name" class="form-control"
+                                       placeholder="Dr. Rahul Sharma" required>
                             </div>
 
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">Mobile Number</label>
-                                <input type="text" name="mobile" class="form-control"   maxlength="10"  required>
+                                <input type="tel" name="mobile" class="form-control"
+                                       maxlength="10" placeholder="9876543210" required>
                             </div>
+
                         </div>
 
                         <div class="row">
+
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">Email Address</label>
-                                <input type="email" name="email" class="form-control" placeholder="doctor@email.com">
+                                <input type="email" name="email" class="form-control"
+                                       placeholder="doctor@email.com">
                             </div>
 
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">Aadhar Card Number</label>
-                                <input type="text" name="aadhar" class="form-control" placeholder="XXXX-XXXX-XXXX" maxlength="12">
+                                <input type="text" name="aadhar" class="form-control"  placeholder="XXXXXXXXXXXX" maxlength="12" pattern="\d{12}">
                             </div>
+
                         </div>
 
                         <div class="mb-3">
                             <label class="form-label">Doctor Address</label>
-                            <textarea name="address" class="form-control" rows="3" placeholder="Full residential address"></textarea>
+                            <textarea name="address" class="form-control" rows="3"
+                                      placeholder="Full residential address"></textarea>
                         </div>
 
+
                         <!-- Professional Info -->
-                        <div class="mt-4 mb-3 section-title">Professional Details</div>
+                        <div class="section-title mt-4">Professional Details</div>
 
                         <div class="row">
+
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">Specialization</label>
-                                <input type="text" name="specialization" class="form-control" placeholder="Cardiologist / Dentist" required>
+                                <input type="text" name="specialization"
+                                       class="form-control"
+                                       placeholder="Cardiologist / Dentist" required>
                             </div>
 
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">Qualification</label>
-                                <input type="text" name="qualification" class="form-control" placeholder="MBBS, MD">
+                                <input type="text" name="qualification"
+                                       class="form-control"
+                                       placeholder="MBBS, MD">
                             </div>
+
                         </div>
 
                         <div class="row">
+
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">Consultation Fee (₹)</label>
-                                <input type="number" name="fee" class="form-control" placeholder="500">
+                                <input type="number" name="fee"
+                                       class="form-control"
+                                       placeholder="500">
                             </div>
 
                             <div class="col-md-6 mb-3">
@@ -80,32 +179,44 @@
                                     <option value="INACTIVE">Inactive</option>
                                 </select>
                             </div>
+
                         </div>
+
 
                         <!-- Photo Upload -->
-                        <div class="mt-4 mb-3 section-title">Doctor Photo</div>
+                        <div class="section-title mt-4">Doctor Photo</div>
 
                         <div class="mb-3">
-                            <label class="form-label">Upload Photo</label>
-                            <input type="file" name="photo" class="form-control" accept="image/*">
+                            <input type="file" name="photo"
+                                   class="form-control"
+                                   accept="image/*">
                         </div>
 
+
                         <!-- Login Credentials -->
-                        <div class="mt-4 mb-3 section-title">Login Credentials</div>
+                        <div class="section-title mt-4">Login Credentials</div>
 
                         <div class="row">
+
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">Username</label>
-                                <input type="text" name="username" class="form-control" placeholder="auto or custom" required>
+                                <input type="text" name="username"
+                                       class="form-control"
+                                       placeholder="Enter username" required>
                             </div>
 
                             <div class="col-md-6 mb-3">
                                 <label class="form-label">Password</label>
-                                <input type="password" name="password" class="form-control" placeholder="********" required>
+                                <input type="password" name="password"
+                                       class="form-control"
+                                       placeholder="Enter password" required>
                             </div>
+
                         </div>
 
-                        <div class="text-center mt-4">
+
+                        <!-- Submit -->
+                        <div class="mt-4">
                             <button type="submit" class="btn btn-save w-100">
                                 Save OPD Doctor
                             </button>
@@ -114,9 +225,11 @@
                     </form>
 
                 </div>
+
             </div>
 
         </div>
     </div>
 </div>
+
 {% endblock %}

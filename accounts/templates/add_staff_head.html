@@ -2,61 +2,164 @@
 {% block title %}Add Staff Head{% endblock %}
 {% block content %}
 
-<div class="container">
-    <div class="card shadow-lg border-0 rounded-4">
-        <div class="card-header bg-primary text-white rounded-top-4">
-            <h4 class="mb-0">🧑‍💼 Add Staff Head</h4>
-        </div>
+<style>
 
-        <div class="card-body p-4">
-            <form method="POST" enctype="multipart/form-data">
-                {% csrf_token %}
+    body {
+        background: linear-gradient(135deg, #eef2ff, #f8fbff);
+        font-family: 'Segoe UI', sans-serif;
+    }
 
-                <div class="row">
-                    <div class="col-md-6 mb-3">
-                        <label>Name</label>
-                        <input type="text" name="name" class="form-control" required>
-                    </div>
+    .page-container {
+        margin-top: 40px;
+        margin-bottom: 40px;
+    }
+
+    /* Card */
+    .form-card {
+        border: none;
+        border-radius: 18px;
+        background: rgba(255,255,255,0.95);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        overflow: hidden;
+    }
+
+    .form-header {
+        background: linear-gradient(90deg, #0d6efd, #6610f2);
+        color: white;
+        padding: 20px;
+        text-align: center;
+    }
+
+    .form-header h4 {
+        margin-bottom: 0;
+        font-weight: 600;
+    }
+
+    /* Section title */
+    .section-title {
+        font-weight: 600;
+        color: #0d6efd;
+        border-left: 4px solid #0d6efd;
+        padding-left: 10px;
+        margin-bottom: 15px;
+    }
+
+    /* Inputs */
+    .form-control {
+        border-radius: 10px;
+        padding: 10px;
+        border: 1px solid #e0e6ff;
+        transition: 0.3s;
+    }
+
+    .form-control:focus {
+        border-color: #0d6efd;
+        box-shadow: 0 0 0 0.15rem rgba(13,110,253,.15);
+    }
+
+    /* Button */
+    .btn-save {
+        background: linear-gradient(90deg, #0d6efd, #6610f2);
+        color: white;
+        border-radius: 30px;
+        padding: 12px;
+        font-weight: 600;
+        border: none;
+        transition: 0.3s;
+    }
+
+    .btn-save:hover {
+        transform: scale(1.02);
+        opacity: 0.95;
+        box-shadow: 0 8px 20px rgba(13,110,253,0.25);
+    }
+
+</style>
 
 
-                    <div class="col-md-6 mb-3">
-                        <label>Joining Date</label>
-                        <input type="date" name="joining_date" class="form-control" required>
-                    </div>
+<div class="container page-container">
+    <div class="row justify-content-center">
+        <div class="col-md-9 col-lg-8">
 
-                    <div class="col-md-6 mb-3">
-                        <label>Mobile Number</label>
-                        <input type="text" name="mobile" class="form-control"  maxlength="10" required>
-                    </div>
+            <div class="card form-card">
 
-
-                    <div class="col-md-6 mb-3">
-                        <label>Aadhar Number</label>
-                        <input type="text" name="aadhar_number" class="form-control"  maxlength="12" required>
-                    </div>
-
-                    <div class="col-md-6 mb-3">
-                        <label>Photo</label>
-                        <input type="file" name="photo" class="form-control">
-                    </div>
-
-                    <hr class="my-4">
-
-                    <div class="col-md-6 mb-3">
-                        <label>Username</label>
-                        <input type="text" name="username" class="form-control" required>
-                    </div>
-
-                    <div class="col-md-6 mb-3">
-                        <label>Password</label>
-                        <input type="password" name="password" class="form-control" required>
-                    </div>
+                <div class="form-header">
+                    <h4>🧑‍💼 Add Staff Head</h4>
                 </div>
 
-                <button  type="submit" class="btn btn-primary w-100 mt-3">
-                    Save Staff Head
-                </button>
-            </form>
+                <div class="card-body p-4">
+
+                    <form method="POST" enctype="multipart/form-data">
+                        {% csrf_token %}
+
+                        <div class="section-title">Personal Details</div>
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Full Name</label>
+                                <input type="text" name="name"
+                                       class="form-control" required>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Joining Date</label>
+                                <input type="date" name="joining_date"
+                                       class="form-control" required>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Mobile Number</label>
+                                {% comment %} <input type="number" name="mobile" maxlength="10"  class="form-control" required> {% endcomment %}
+                            <input type="tel" name="mobile" class="form-control" placeholder="Enter 10-digit mobile number"
+                            pattern="[0-9]{10}" maxlength="10" inputmode="numeric" required>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Aadhar Number</label>
+                                {% comment %} <input type="number" name="aadhar_number" maxlength="12" class="form-control" required> {% endcomment %}
+                                <input type="number" name="aadhar_number" class="form-control" 
+                            pattern="[0-9]{12}" maxlength="12" inputmode="numeric" required>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Upload Photo</label>
+                                <input type="file" name="photo"
+                                       class="form-control">
+                            </div>
+
+                        </div>
+
+                        <div class="section-title mt-4">Login Credentials</div>
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Username</label>
+                                <input type="text" name="username"
+                                       class="form-control" required>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Password</label>
+                                <input type="password" name="password"
+                                       class="form-control" required>
+                            </div>
+
+                        </div>
+
+                        <button type="submit"
+                                class="btn btn-save w-100 mt-3">
+                            Save Staff Head
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
         </div>
     </div>
 </div>

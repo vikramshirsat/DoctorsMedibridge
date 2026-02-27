@@ -96,7 +96,8 @@ def update_staff(request, id):
         
         staff.save()
         messages.success(request, "Staff updated successfully!")
-        return redirect('update_staff', id=staff.id)
+        # return redirect('update_staff', id=staff.id)
+        return redirect("view_staff")
 
     return render(request, 'update_staff.html', {'staff': staff})
 

@@ -19,10 +19,12 @@ urlpatterns = [
     # path('staff_dashboard/', views.staff_dashboard, name='staff_dashboard'),
     path('add_ward_manager/',views.add_ward_manager,name='add_ward_manager'),
     path('ward_manager_dashboard/', views.ward_manager_dashboard, name='ward_manager_dashboard'),
-    # path('showdoctors/',views.showdoctors , name = 'showdoctors'),
+    path('showdoctors/',views.showdoctors , name = 'showdoctors'),
     path('doctors/', views.view_doctors, name='view_doctors'),
-    path('delete/<int:id>/', views.delete_doctor, name='delete_doctor'),
-    path('update/<int:id>/', views.update_doctor, name='update_doctor'),
+path('update-opd-doctor/<int:pk>/', views.update_opd_doctor, name='update_opd_doctor'),
+path('delete-opd-doctor/<int:pk>/', views.delete_opd_doctor, name='delete_opd_doctor'),
+    
+    
     path('view-pharmacy-head/', views.view_pharmacy_head, name='view_pharmacy_head'),
     path('update-pharmacy-head/<int:id>/', views.update_pharmacy_head, name='update_pharmacy_head'),
 path('delete-pharmacy-head/<int:id>/', views.delete_pharmacy_head, name='delete_pharmacy_head'),
@@ -32,8 +34,7 @@ path('delete-staff-head/<int:id>/', views.delete_staff_head, name='delete_staff_
 path('view-ward-manager/', views.view_ward_manager, name='view_ward_manager'),
 path('update-ward-manager/<int:id>/', views.update_ward_manager, name='update_ward_manager'),
 path('delete-ward-manager/<int:id>/', views.delete_ward_manager, name='delete_ward_manager'),
-# path('analysis-dashboard/', views.analysis_dashboard, name='analysis_dashboard'),
-
+path('view-opd-doctors/', views.view_opd_doctors, name='view_opd_doctors'),
 
     
     

@@ -149,8 +149,9 @@
                     <label class="form-label">Aadhar</label>
                     <div class="input-group">
                         <span class="input-group-text"><i class="bi bi-card-text"></i></span>
-                        <input type="text" name="aadhar" class="form-control" value="{{ staff.aadhar }}" maxlength="12"
-                            required>
+                        {% comment %} <input type="text" name="aadhar" class="form-control" value="{{ staff.aadhar }}" maxlength="12"
+                            required> {% endcomment %}
+                             <input type="text" name="aadhar" class="form-control"  placeholder="XXXXXXXXXXXX"  value="{{ staff.aadhar }}" maxlength="12" pattern="\d{12}">
                     </div>
                 </div>
 

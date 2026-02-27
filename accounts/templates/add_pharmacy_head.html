@@ -2,66 +2,154 @@
 {% block title %}Add Pharmacy Head{% endblock %}
 {% block content %}
 
-<style>  
-    .form-card {
-        max-width: 600px;
-        margin: auto;
-        border-radius: 15px;
-        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+<style>
+
+    body {
+        background: linear-gradient(135deg, #eef2ff, #f8fbff);
+        font-family: 'Segoe UI', sans-serif;
     }
+
+    .page-container {
+        margin-top: 40px;
+        margin-bottom: 40px;
+    }
+
+    .form-card {
+        border: none;
+        border-radius: 18px;
+        background: rgba(255,255,255,0.95);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        overflow: hidden;
+        max-width: 700px;
+        margin: auto;
+    }
+
+    .form-header {
+        background: linear-gradient(90deg, #0d6efd, #6610f2);
+        color: white;
+        padding: 20px;
+        text-align: center;
+    }
+
+    .form-header h4 {
+        margin-bottom: 0;
+        font-weight: 600;
+    }
+
+    .section-title {
+        font-weight: 600;
+        color: #0d6efd;
+        border-left: 4px solid #0d6efd;
+        padding-left: 10px;
+        margin-bottom: 15px;
+    }
+
+    .form-control {
+        border-radius: 10px;
+        padding: 10px;
+        border: 1px solid #e0e6ff;
+        transition: 0.3s;
+    }
+
+    .form-control:focus {
+        border-color: #0d6efd;
+        box-shadow: 0 0 0 0.15rem rgba(13,110,253,.15);
+    }
+
+    .btn-save {
+        background: linear-gradient(90deg, #0d6efd, #6610f2);
+        color: white;
+        border-radius: 30px;
+        padding: 12px;
+        font-weight: 600;
+        border: none;
+        transition: 0.3s;
+    }
+
+    .btn-save:hover {
+        transform: scale(1.02);
+        opacity: 0.95;
+        box-shadow: 0 8px 20px rgba(13,110,253,0.25);
+    }
+
 </style>
 
-<div class="card form-card p-4">
-    <h4 class="text-center fw-bold text-primary mb-4">
-        💊 Add Pharmacy Head
-    </h4>
 
-    <form method="POST" enctype="multipart/form-data">
-        {% csrf_token %}
+<div class="container page-container">
 
-        <div class="mb-3">
-            <label class="form-label">Full Name</label>
-            <input type="text" name="name" class="form-control" required>
+    <div class="card form-card">
+
+        <div class="form-header">
+            <h4>💊 Add Pharmacy Head</h4>
         </div>
 
-        <div class="mb-3">
-            <label class="form-label">Mobile Number</label>
-            <input type="text" name="mobile" class="form-control"  maxlength="10"  required maxlength="10">
+        <div class="card-body p-4">
+
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <div class="section-title">Personal Details</div>
+
+                <div class="mb-3">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" name="name"
+                           class="form-control" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Mobile Number</label>
+                    {% comment %} <input type="number" name="mobile"
+                           maxlength="10"
+                           class="form-control" required> {% endcomment %}
+                            <input type="text" name="mobile" class="form-control"  placeholder="XXXXXXXXXX" maxlength="10" pattern="\d{10}">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Aadhar Number</label>
+                    {% comment %} <input type="number" name="aadhar"
+                           maxlength="12"
+                           class="form-control" required> {% endcomment %}
+                            <input type="text" name="aadhar" class="form-control"  placeholder="XXXXXXXXXXXX" maxlength="12" pattern="\d{12}">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Joining Date</label>
+                    <input type="date" name="joining_date"
+                           class="form-control" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Upload Photo</label>
+                    <input type="file" name="photo"
+                           class="form-control" required>
+                </div>
+
+                <div class="section-title mt-4">Login Credentials</div>
+
+                <div class="mb-3">
+                    <label class="form-label">Username</label>
+                    <input type="text" name="username"
+                           class="form-control" required>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label">Password</label>
+                    <input type="password" name="password"
+                           class="form-control" required>
+                </div>
+
+                <button type="submit"
+                        class="btn btn-save w-100">
+                    ➕ Create Pharmacy Head
+                </button>
+
+            </form>
+
         </div>
 
-        <div class="mb-3">
-            <label class="form-label">Aadhar Number</label>
-            <input type="text" name="aadhar" class="form-control" maxlength="12" required>
-        </div>
-        
-        <div class="mb-3">
-            <label class="form-label">Joining Date</label>
-            <input type="date" name="joining_date" class="form-control" required>
-        </div>
+    </div>
 
-        <div class="mb-3">
-            <label class="form-label">Upload Photo</label>
-            <input type="file" name="photo" class="form-control" required>
-        </div>
-
-        <hr>
-
-        <h6 class="fw-bold text-secondary">Login Credentials</h6>
-
-        <div class="mb-3">
-            <label class="form-label">Username</label>
-            <input type="text" name="username" class="form-control" required>
-        </div>
-
-        <div class="mb-4">
-            <label class="form-label">Password</label>
-            <input type="password" name="password" class="form-control" required>
-        </div>
-
-        <button type="submit" class="btn btn-primary w-100">
-            ➕ Create Pharmacy Head
-        </button>
-    </form>
 </div>
 
 {% endblock %}

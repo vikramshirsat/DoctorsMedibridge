@@ -2,61 +2,162 @@
 {% block title %}Add Ward Manager{% endblock %}
 {% block content %}
 
-<div class="container">
-    <div class="card shadow border-0 rounded-4">
-        <div class="card-header bg-primary text-white rounded-top-4">
-            <h4 class="mb-0">🏥 Add Ward Manager</h4>
+<style>
+
+    body {
+        background: linear-gradient(135deg, #eef2ff, #f8fbff);
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .page-container {
+        margin-top: 40px;
+        margin-bottom: 40px;
+    }
+
+    .form-card {
+        border: none;
+        border-radius: 18px;
+        background: rgba(255,255,255,0.95);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        overflow: hidden;
+        max-width: 800px;
+        margin: auto;
+    }
+
+    .form-header {
+        background: linear-gradient(90deg, #0d6efd, #6610f2);
+        color: white;
+        padding: 20px;
+        text-align: center;
+    }
+
+    .form-header h4 {
+        margin-bottom: 0;
+        font-weight: 600;
+    }
+
+    .section-title {
+        font-weight: 600;
+        color: #0d6efd;
+        border-left: 4px solid #0d6efd;
+        padding-left: 10px;
+        margin-bottom: 15px;
+    }
+
+    .form-control, textarea {
+        border-radius: 10px;
+        padding: 10px;
+        border: 1px solid #e0e6ff;
+        transition: 0.3s;
+    }
+
+    .form-control:focus, textarea:focus {
+        border-color: #0d6efd;
+        box-shadow: 0 0 0 0.15rem rgba(13,110,253,.15);
+    }
+
+    .btn-save {
+        background: linear-gradient(90deg, #0d6efd, #6610f2);
+        color: white;
+        border-radius: 30px;
+        padding: 12px;
+        font-weight: 600;
+        border: none;
+        transition: 0.3s;
+    }
+
+    .btn-save:hover {
+        transform: scale(1.02);
+        opacity: 0.95;
+        box-shadow: 0 8px 20px rgba(13,110,253,0.25);
+    }
+
+</style>
+
+
+<div class="container page-container">
+
+    <div class="card form-card">
+
+        <div class="form-header">
+            <h4>🏥 Add Ward Manager</h4>
         </div>
 
         <div class="card-body p-4">
+
             <form method="POST">
                 {% csrf_token %}
 
+                <div class="section-title">Personal Details</div>
+
                 <div class="row">
+
                     <div class="col-md-6 mb-3">
-                        <label>Name</label>
-                        <input type="text" name="name" class="form-control" required>
+                        <label class="form-label">Full Name</label>
+                        <input type="text" name="name"
+                               class="form-control" required>
                     </div>
 
                     <div class="col-md-6 mb-3">
-                        <label>Mobile Number</label>
-                        <input type="text" name="mobile" class="form-control"  maxlength="10"  required>
+                        <label class="form-label">Mobile Number</label>
+                        {% comment %} <input type="number" name="mobile"
+                               maxlength="10"
+                               class="form-control" required> {% endcomment %}
+                                <input type="text" name="mobile" class="form-control"  placeholder="XXXXXXXXXX" maxlength="10" pattern="\d{10}">
                     </div>
 
                     <div class="col-md-12 mb-3">
-                        <label>Address</label>
-                        <textarea name="address" class="form-control" rows="3"></textarea>
+                        <label class="form-label">Address</label>
+                        <textarea name="address"
+                                  class="form-control"
+                                  rows="3"></textarea>
                     </div>
 
                     <div class="col-md-6 mb-3">
-                        <label>Joining Date</label>
-                        <input type="date" name="joining_date" class="form-control" required>
+                        <label class="form-label">Joining Date</label>
+                        <input type="date" name="joining_date"
+                               class="form-control" required>
                     </div>
 
                     <div class="col-md-6 mb-3">
-                        <label>Aadhar Number</label>
-                        <input type="text" name="aadhar_number" class="form-control"   maxlength="12" required>
-                    </div>
-
-                    <hr class="my-4">
-
-                    <div class="col-md-6 mb-3">
-                        <label>Username</label>
-                        <input type="text" name="username" class="form-control" required>
-                    </div>
-
-                    <div class="col-md-6 mb-3">
-                        <label>Password</label>
-                        <input type="password" name="password" class="form-control" required>
+                        <label class="form-label">Aadhar Number</label>
+                        {% comment %} <input type="number" name="aadhar_number"
+                               maxlength="12"
+                               class="form-control" required> {% endcomment %}
+                        <input type="text" name="aadhar_number" class="form-control"  placeholder="XXXXXXXXXXXX" maxlength="12" pattern="\d{12}">
                     </div>
                 </div>
 
-                <button class="btn btn-primary w-100 mt-3">
+                <div class="section-title mt-4">Login Credentials</div>
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Username</label>
+                        <input type="text" name="username"
+                               class="form-control" required>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label">Password</label>
+                        <input type="password" name="password"
+                               class="form-control" required>
+                    </div>
+
+                </div>
+
+                <button type="submit"
+                        class="btn btn-save w-100 mt-3">
                     Save Ward Manager
                 </button>
+
             </form>
+
         </div>
+
     </div>
+
 </div>
 
 {% endblock %}
